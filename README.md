@@ -1,13 +1,25 @@
-# KuruIOS
+# Arcade
 
-A desktop-style browser OS with a built-in games portal.
+A circle of games. Click a card or press PLAY to load a game fullscreen.
 
 ## Run locally
-Open `index.html`, or run `python -m http.server 8000` in this folder and visit http://localhost:8000.
+Open `index.html` in a browser, or run `python -m http.server 8000` in this folder and go to http://localhost:8000.
 
 ## Add a game
-1. Create `games/your-game/index.html` (keep all paths relative).
-2. Add a card to the Games window in `index.html` that calls `openGame(...)`, and a matching iframe panel pointing at `games/your-game/index.html`.
+1. Make a folder: `games/your-game/` and put the game in `games/your-game/index.html`.
+2. Open `js/games.js` and add one entry to the list:
+
+```js
+{
+  id: "your-game",
+  title: "Your Game",
+  desc: "A short description.",
+  path: "games/your-game/index.html",
+  symbol: "<svg>...</svg>"   // or a picture path like "games/your-game/thumb.png"
+}
+```
+
+The game appears in the circle the next time the page loads.
 
 ## Publish on GitHub Pages
-Upload the contents of this folder to the root of the `KuruO50.github.io` repository. Then go to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The site will be live at https://kuruo50.github.io/.
+Upload the contents of this folder to the root of your repo. In Settings → Pages, choose Deploy from a branch, select `main` and `/ (root)`, then save.
