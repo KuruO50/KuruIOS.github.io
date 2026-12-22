@@ -1,30 +1,13 @@
-# OFFGRID. — Desktop Arcade
+# KuruIOS
 
-A static browser-game arcade styled like a small desktop operating system. No build tools or framework required.
+A desktop-style browser OS with a built-in games portal.
 
 ## Run locally
-Open `index.html`, or run `python -m http.server 8000` from this folder and visit `http://localhost:8000`.
+Open `index.html`, or run `python -m http.server 8000` in this folder and visit http://localhost:8000.
 
 ## Add a game
-1. Create `games/your-game/`.
-2. Put the game's entry page at `games/your-game/index.html`.
-3. Add a real game entry to `js/games.js`:
-
-```js
-{
-  id: "your-game",
-  title: "YOUR GAME",
-  category: "Action",
-  description: "A short description.",
-  path: "games/your-game/index.html",
-  symbol: "✦",
-  theme: "neon"
-}
-```
-
-Supported categories in the starter: `Action`, `Arcade`, and `Puzzle`.
+1. Create `games/your-game/index.html` (keep all paths relative).
+2. Add a card to the Games window in `index.html` that calls `openGame(...)`, and a matching iframe panel pointing at `games/your-game/index.html`.
 
 ## Publish on GitHub Pages
-Upload the contents of this folder to the root of your repository. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-
-Keep game paths relative so the site works on GitHub Pages.
+Upload the contents of this folder to the root of the `KuruO50.github.io` repository. Then go to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The site will be live at https://kuruo50.github.io/.
