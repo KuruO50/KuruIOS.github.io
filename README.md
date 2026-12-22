@@ -1,20 +1,31 @@
-# Arcade
+# Pac Man Vs. sounds
 
-A circle of games. Click a card or press PLAY to load a game fullscreen.
+Put the sound files in this folder. The game loads them by name, so the names must match exactly
+(GitHub Pages is case-sensitive). Use .mp3 files.
 
-## Add a game
-1. Make a folder `games/your-game/` and put the game's page in `games/your-game/index.html`.
-2. Open `index.html`, find the `GAME LIST` section, and add one entry:
+## Sound effects
+item_appear1.mp3
+continue.mp3
+intro.mp3
+pacmanDies.mp3
+eatFruit.mp3
+ghostAmbience.mp3
+ghostIdleEyes.mp3
+ghostEat.mp3
+ghostScaredIdle.mp3
+eatPellet.mp3
+jump.mp3
+pacmanDiesEnd.mp3
+confirm.mp3
+pick.mp3
+roundClear.mp3
+maze1.mp3
+maze2.mp3
+maze3.mp3
+maze4.mp3
+maze5.mp3
 
-```js
-{
-  id: "your-game",
-  title: "Your Game",
-  desc: "A short description.",
-  path: "games/your-game/index.html",
-  symbol: "<svg>...</svg>"   // or a picture path like "games/your-game/thumb.png"
-}
-```
+## Background song
+soundSong.mp3   (played on the menus and the sound dialog)
 
-## Upload to GitHub Pages
-Upload `index.html` and the `games` folder to the root of your repo. In Settings → Pages, choose Deploy from a branch, select `main` and `/ (root)`, then save.
+If a file is missing, that sound is simply silent. Nothing breaks.
