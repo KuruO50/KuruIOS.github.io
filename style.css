@@ -1336,3 +1336,9 @@
     #win-games .titlebar{display:none !important;}
     #win-games .window-body{background:transparent !important;padding:0 !important;border:none !important;}
     #kuru-clock{position:fixed;right:12px;bottom:12px;background:#fff;color:#000;border:2px solid #000;box-shadow:2px 2px 0 #000;font:bold 13px Arial,Helvetica,sans-serif;padding:5px 10px;z-index:20000;letter-spacing:.5px;}
+
+/* Games carousel always visible on the desktop */
+#win-games{display:block !important;opacity:1 !important;pointer-events:auto !important;visibility:visible !important;}
+#win-games .window-body{display:flex !important;flex-direction:column;align-items:center;}
+#games-library{display:block !important;}
+.ring-stage{min-height:270px;}
