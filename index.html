@@ -1,109 +1,218 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>Pac Man Vs.</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#000;font:13px Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;padding:10px;min-height:100vh}
-.head{width:100%;max-width:390px;background:#000;color:#fff;font-weight:700;padding:8px 10px;display:flex;justify-content:space-between;letter-spacing:1px}
-canvas{display:block;border:2px solid #000;box-shadow:4px 4px 0 #000;width:100%;max-width:390px;height:auto;margin-top:12px;filter:url(#wiggle)}
-.row{width:100%;max-width:390px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
-button{background:#fff;color:#000;border:2px solid #000;padding:6px 14px;font:bold 12px Arial,sans-serif;cursor:pointer;box-shadow:2px 2px 0 #000}
-</style></head><body>
-<svg width="0" height="0" style="position:absolute">
-  <filter id="wiggle"><feTurbulence type="turbulence" baseFrequency="0.025" numOctaves="2" seed="1" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
-</svg>
-<div class="head"><span>PAC MAN VS.</span><span>SCORE <span id="score">0</span> &middot; LIVES <span id="lives">3</span></span></div>
-<canvas id="c" width="390" height="450"></canvas>
-<div class="row"><span id="msg">ARROWS or WASD to move</span><button id="go">START</button></div>
-<script>
-const W = 13, H = 15, S = 30;
-const BASE = ["#############","#o....#....o#","#.##..#..##.#","#...........#","#.##.###.##.#","#....#.#....#","####.# #.####","#.....#.....#"];
-const MAZE = BASE.concat(BASE.slice(0, 7).reverse());
-const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
-const c = document.getElementById('c'), ctx = c.getContext('2d');
-const $ = id => document.getElementById(id);
-let grid, pac, ghosts, score, lives, pellets, scaredUntil, running = false, tick = 0, timer = null;
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Arcade</title>
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: #000; color: #fff; font-family: Arial, Helvetica, sans-serif; overflow: hidden; display: flex; flex-direction: column; }
 
-function freshGrid() { grid = MAZE.map(r => r.split('')); pellets = 0; grid.forEach(r => r.forEach(ch => { if (ch === '.' || ch === 'o') pellets++; })); }
-function resetPositions() {
-  pac = { x: 6, y: 11, dir: [0,0], want: [0,0] };
-  ghosts = [{ x: 1, y: 5, sx: 1, sy: 5, dx: 1, dy: 0 }, { x: 11, y: 5, sx: 11, sy: 5, dx: -1, dy: 0 }];
-}
-function open(x, y) { return y >= 0 && y < H && x >= 0 && x < W && grid[y][x] !== '#'; }
-function scared() { return Date.now() < scaredUntil; }
-function setMsg(t) { $('msg').textContent = t; }
-function hud() { $('score').textContent = score; $('lives').textContent = lives; }
+.top { text-align: center; font-weight: 700; letter-spacing: 6px; padding: 18px 0 6px; font-size: 18px; }
 
-function eat() {
-  const ch = grid[pac.y][pac.x];
-  if (ch === '.') { score += 10; pellets--; grid[pac.y][pac.x] = ' '; }
-  else if (ch === 'o') { score += 50; pellets--; scaredUntil = Date.now() + 6000; grid[pac.y][pac.x] = ' '; }
-  if (pellets === 0) { running = false; clearInterval(timer); setMsg('YOU WIN! Press START'); }
+.stage { flex: 1; position: relative; perspective: 1000px; min-height: 340px; }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+
+.card {
+  position: absolute; left: -100px; top: -130px; width: 200px; height: 260px;
+  background: #fff; color: #000; border: 2px solid #fff;
+  display: flex; flex-direction: column; cursor: pointer;
+  backface-visibility: hidden;
+  transition: transform .6s cubic-bezier(.3,.7,.2,1), opacity .4s, box-shadow .4s;
+  opacity: .85;
 }
-function movePac() {
-  if (open(pac.x + pac.want[0], pac.y + pac.want[1])) pac.dir = pac.want;
-  const nx = pac.x + pac.dir[0], ny = pac.y + pac.dir[1];
-  if (open(nx, ny)) { pac.x = nx; pac.y = ny; }
-  eat();
+.card.front { box-shadow: 0 0 36px rgba(255,255,255,.8); opacity: 1; }
+.card.launch {
+  transform: translateZ(400px) scale(2.2) !important;
+  opacity: 0 !important;
+  transition: transform .7s ease-in, opacity .5s .2s !important;
+  box-shadow: 0 0 120px #fff !important;
 }
-function moveGhost(g) {
-  const opts = DIRS.filter(d => open(g.x + d[0], g.y + d[1]) && !(d[0] === -g.dx && d[1] === -g.dy));
-  const choices = opts.length ? opts : DIRS.filter(d => open(g.x + d[0], g.y + d[1]));
-  const dist = d => Math.abs(g.x + d[0] - pac.x) + Math.abs(g.y + d[1] - pac.y);
-  let pick;
-  if (Math.random() < 0.3) pick = choices[Math.floor(Math.random() * choices.length)];
-  else pick = choices.reduce((best, d) => (scared() ? dist(d) > dist(best) : dist(d) < dist(best)) ? d : best, choices[0]);
-  if (!pick) return;
-  g.dx = pick[0]; g.dy = pick[1]; g.x += pick[0]; g.y += pick[1];
+.thumb { flex: 1; display: flex; align-items: center; justify-content: center; background: #eee; border-bottom: 2px solid #000; overflow: hidden; }
+.thumb img { max-width: 100%; max-height: 100%; }
+.thumb .letter { font-size: 64px; font-weight: 700; }
+.ctitle { background: #000; color: #fff; font-weight: 700; padding: 8px 10px; font-size: 15px; }
+.cdesc { padding: 8px 10px; font-size: 12px; line-height: 1.4; }
+
+.controls { display: flex; gap: 12px; justify-content: center; align-items: center; padding: 14px 0 4px; }
+.controls button {
+  background: #fff; color: #000; border: 2px solid #fff; padding: 8px 16px;
+  font: bold 13px Arial, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #444;
 }
-function collide() {
-  for (const g of ghosts) {
-    if (g.x === pac.x && g.y === pac.y) {
-      if (scared()) { score += 200; g.x = g.sx; g.y = g.sy; }
-      else { lives--; hud(); if (lives <= 0) { running = false; clearInterval(timer); setMsg('GAME OVER. Press START'); draw(); return; } resetPositions(); setMsg('Caught! Lives left: ' + lives); }
-    }
+.name { text-align: center; font-weight: 700; font-size: 18px; letter-spacing: 2px; padding: 10px 0 22px; }
+
+#glow { position: fixed; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.45), #000 65%); opacity: 0; transition: opacity .6s; pointer-events: none; z-index: 50; }
+#glow.show { opacity: 1; }
+
+#loader { position: fixed; inset: 0; background: #000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 60; }
+#loader.show { display: flex; }
+#loader .lbl { font-size: 12px; letter-spacing: 4px; font-weight: 700; }
+#loader .gname { font-size: 32px; font-weight: 700; }
+#loader .bar { width: 50%; height: 22px; border: 2px solid #fff; padding: 2px; }
+#loader .bar > div { height: 100%; width: 0; background: #fff; }
+#loader .pct { font-size: 12px; }
+
+#player { position: fixed; inset: 0; background: #000; display: none; z-index: 70; }
+#player.show { display: block; }
+#player iframe { width: 100%; height: 100%; border: 0; display: block; }
+#exit { position: absolute; top: 10px; right: 10px; z-index: 2; background: #fff; color: #000; border: 2px solid #fff; padding: 6px 12px; font: bold 12px Arial, sans-serif; cursor: pointer; }
+
+  </style>
+</head>
+<body>
+  <header class="top">ARCADE</header>
+
+  <main class="stage">
+    <div class="ring" id="ring"></div>
+  </main>
+
+  <div class="controls">
+    <button type="button" id="prev">◀</button>
+    <button type="button" id="play">PLAY</button>
+    <button type="button" id="next">▶</button>
+  </div>
+  <div class="name" id="name"></div>
+
+  <div id="glow"></div>
+
+  <div id="loader">
+    <div class="lbl">LOADING</div>
+    <div class="gname" id="lname"></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+
+  <div id="player">
+    <button type="button" id="exit">✕ EXIT</button>
+    <iframe id="frame" title="Game"></iframe>
+  </div>
+
+  <!-- ===== GAME LIST: add games here. Each game lives in games/<name>/index.html ===== -->
+  <script>
+// THE GAME LIST. To add a game:
+// 1. Put the game in its own folder: games/your-game/index.html
+// 2. Add one entry below. It shows up in the circle automatically.
+window.GAMES = [
+  {
+    id: "pac-man-vs",
+    title: "Pac Man Vs.",
+    desc: "Eat every dot. Dodge the ghosts.",
+    path: "games/pac-man-vs/index.html",
+    // Shown on the card. Use an SVG string, or a picture like "games/your-game/thumb.png"
+    symbol: '<svg viewBox="0 0 60 60" width="90" height="90"><path d="M30 30 L55 17 A26 26 0 1 0 55 43 Z" fill="#000"/></svg>'
   }
-}
-function step() {
-  if (!running) return;
-  tick++;
-  movePac(); collide();
-  if (running && tick % 2 === 0) ghosts.forEach(moveGhost);
-  if (running) collide();
-  hud(); draw();
-}
-function draw() {
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const ch = grid[y][x], px = x * S + S / 2, py = y * S + S / 2;
-    if (ch === '#') { ctx.fillStyle = '#000'; ctx.fillRect(x * S, y * S, S, S); }
-    else if (ch === '.') { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill(); }
-    else if (ch === 'o') { ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill(); }
+];
+
+  </script>
+
+  <script>
+(function () {
+  const games = window.GAMES || [];
+  const n = games.length;
+  const ring = document.getElementById('ring');
+  const nameEl = document.getElementById('name');
+  const glow = document.getElementById('glow');
+  const loader = document.getElementById('loader');
+  const fill = document.getElementById('fill');
+  const pct = document.getElementById('pct');
+  const player = document.getElementById('player');
+  const frame = document.getElementById('frame');
+  const lname = document.getElementById('lname');
+
+  // Radius so cards sit evenly around a circle (grows as you add games)
+  const R = n <= 1 ? 0 : Math.max(280, 240 / (2 * Math.tan(Math.PI / n)));
+  const STEP = n ? 360 / n : 0;
+  let idx = 0, timer = null;
+
+  function symbolHTML(g) {
+    if (!g.symbol) return '<span class="letter">' + g.title.charAt(0) + '</span>';
+    if (g.symbol.trim().charAt(0) === '<') return g.symbol;
+    return '<img src="' + g.symbol + '" alt="">';
   }
-  const mouth = 0.15 + 0.2 * Math.abs(Math.sin(tick / 2));
-  const ang = pac.dir[0] === -1 ? Math.PI : pac.dir[1] === -1 ? -Math.PI / 2 : pac.dir[1] === 1 ? Math.PI / 2 : 0;
-  const cx = pac.x * S + S / 2, cy = pac.y * S + S / 2;
-  ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(cx, cy);
-  ctx.arc(cx, cy, 13, ang + mouth, ang + Math.PI * 2 - mouth); ctx.closePath(); ctx.fill();
-  for (const g of ghosts) {
-    const gx = g.x * S + S / 2, gy = g.y * S + S / 2;
-    ctx.beginPath(); ctx.arc(gx, gy - 2, 12, Math.PI, 0); ctx.lineTo(gx + 12, gy + 11); ctx.lineTo(gx - 12, gy + 11); ctx.closePath();
-    if (scared()) { ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke(); }
-    else {
-      ctx.fillStyle = '#000'; ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(gx - 4, gy - 3, 3, 0, Math.PI * 2); ctx.arc(gx + 4, gy - 3, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#000';
-      ctx.beginPath(); ctx.arc(gx - 4 + g.dx, gy - 3 + g.dy, 1.5, 0, Math.PI * 2); ctx.arc(gx + 4 + g.dx, gy - 3 + g.dy, 1.5, 0, Math.PI * 2); ctx.fill();
-    }
+
+  function build() {
+    if (!n) { nameEl.textContent = 'NO GAMES YET'; return; }
+    ring.innerHTML = games.map((g, i) =>
+      '<div class="card" data-i="' + i + '">' +
+        '<div class="thumb">' + symbolHTML(g) + '</div>' +
+        '<div class="ctitle">' + g.title + '</div>' +
+        '<div class="cdesc">' + (g.desc || '') + '</div>' +
+      '</div>'
+    ).join('');
+    ring.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const i = +card.dataset.i;
+        if (i === idx) launch(); else select(i);
+      });
+    });
+    update();
   }
-}
-function start() {
-  freshGrid(); resetPositions(); score = 0; lives = 3; tick = 0; running = true;
-  hud(); setMsg('Go!'); clearInterval(timer); timer = setInterval(step, 130); draw();
-}
-const KEYS = { ArrowRight: [1,0], ArrowLeft: [-1,0], ArrowDown: [0,1], ArrowUp: [0,-1], d: [1,0], a: [-1,0], s: [0,1], w: [0,-1], D: [1,0], A: [-1,0], S: [0,1], W: [0,-1] };
-addEventListener('keydown', e => { if (KEYS[e.key]) { e.preventDefault(); if (pac) pac.want = KEYS[e.key]; } });
-$('go').addEventListener('click', start);
-freshGrid(); resetPositions(); hud(); draw();
-</script>
-</body></html>
+
+  function update() {
+    ring.style.transform = 'rotateY(' + (-idx * STEP) + 'deg)';
+    ring.querySelectorAll('.card').forEach((card, i) => {
+      card.style.transform = 'rotateY(' + (i * STEP) + 'deg) translateZ(' + R + 'px)';
+      card.classList.toggle('front', i === idx);
+    });
+    nameEl.textContent = games[idx].title.toUpperCase();
+  }
+
+  function select(i) { idx = (i + n) % n; update(); }
+  function step(dir) { if (n > 1) select(idx + dir); }
+
+  function launch() {
+    if (!n) return;
+    const card = ring.querySelector('.card.front');
+    if (card) card.classList.add('launch');
+    setTimeout(() => glow.classList.add('show'), 450);
+    setTimeout(() => runLoader(games[idx]), 900);
+  }
+
+  function runLoader(game) {
+    lname.textContent = game.title.toUpperCase();
+    loader.classList.add('show');
+    let p = 0;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      p = Math.min(100, p + 3 + Math.random() * 6);
+      fill.style.width = p + '%';
+      pct.textContent = Math.floor(p) + '%';
+      if (p >= 100) {
+        clearInterval(timer); timer = null;
+        setTimeout(() => {
+          loader.classList.remove('show');
+          frame.src = game.path;
+          player.classList.add('show');
+        }, 300);
+      }
+    }, 90);
+  }
+
+  function closeGame() {
+    player.classList.remove('show');
+    frame.src = 'about:blank';
+    glow.classList.remove('show');
+    ring.querySelectorAll('.card.launch').forEach(c => c.classList.remove('launch'));
+    update();
+  }
+
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  document.getElementById('play').addEventListener('click', launch);
+  document.getElementById('exit').addEventListener('click', closeGame);
+
+  document.addEventListener('keydown', e => {
+    if (player.classList.contains('show')) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'Enter') launch();
+  });
+
+  build();
+})();
+
+  </script>
+</body>
+</html>
