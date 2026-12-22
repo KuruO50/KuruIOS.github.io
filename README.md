@@ -7,7 +7,8 @@ Open `index.html`, or run `python -m http.server 8000` in this folder and visit 
 
 ## Add a game
 1. Create `games/your-game/index.html` (keep all paths relative).
-2. Add a card to the Games window in `index.html` that calls `openGame(...)`, and a matching iframe panel pointing at `games/your-game/index.html`.
+2. Add an entry to `js/games.js`.
+3. Add a card and matching iframe panel in the Games window in `index.html`.
 
 ## Publish on GitHub Pages
-Upload the contents of this folder to the root of the `KuruO50.github.io` repository. Then go to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The site will be live at https://kuruo50.github.io/.
+Upload the contents of this folder to the root of the `KuruO50.github.io` repository. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
