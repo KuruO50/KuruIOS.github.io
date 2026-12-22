@@ -1292,3 +1292,11 @@
             .gtitle{font-weight:bold;font-size:14px;padding:8px 10px 2px;}
             .gdesc{font-size:11px;padding:0 10px 10px;line-height:1.4;}
           
+
+/* KuruIOS window look for the Games portal */
+.gcard{background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000;}
+.gcard .gtitle{background:#000;color:#fff;padding:6px 10px;margin:0;font-size:13px;}
+.gthumb{height:96px;background:#fff;border-bottom:2px solid #000;font-size:44px;}
+.gthumb .gbadge{font-size:10px;}
+.gchip{box-shadow:2px 2px 0 #000;}
+.gchip.active{background:#000;color:#fff;}
