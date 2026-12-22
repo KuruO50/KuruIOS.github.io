@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neon Dash</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b09;color:#dfffb0;font:14px monospace;display:grid;place-items:center;min-height:100vh}main{text-align:center;width:min(92vw,720px)}h1{letter-spacing:5px;font-size:clamp(25px,5vw,42px);margin:0 0 8px}p{color:#879486}canvas{display:block;width:100%;max-height:65vh;background:#0c130e;border:1px solid #42602d;touch-action:none}button{background:#c5f467;border:0;padding:12px 22px;font: bold 12px monospace;cursor:pointer;margin-top:14px}#score{color:#c5f467}
+</style></head><body><main><h1>NEON DASH</h1><p>MOVE WITH ← → OR A / D · DODGE THE BLOCKS · SCORE <b id="score">0</b></p><canvas id="game" width="700" height="440"></canvas><button id="start">START / RESTART</button></main>
+<script>
+const c=document.querySelector("#game"),x=c.getContext("2d"),scoreEl=document.querySelector("#score"),start=document.querySelector("#start");
+let player,blocks,score,running,keys={},last=0,spawn=0;
+function reset(){player={x:330,y:365,w:40,h:18};blocks=[];score=0;running=true;spawn=0;scoreEl.textContent=0;last=performance.now();requestAnimationFrame(loop)}
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(["ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault()});
+addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+c.addEventListener("pointermove",e=>{if(!running)return;let r=c.getBoundingClientRect();player.x=(e.clientX-r.left)*c.width/r.width-player.w/2});
+function loop(t){if(!running)return;let dt=Math.min((t-last)/16.67,2);last=t;spawn+=dt;
+if(keys.arrowleft||keys.a)player.x-=6*dt;if(keys.arrowright||keys.d)player.x+=6*dt;player.x=Math.max(0,Math.min(c.width-player.w,player.x));
+if(spawn>35){blocks.push({x:Math.random()*(c.width-30),y:-25,w:20+Math.random()*35,h:18+Math.random()*20,s:2.5+Math.min(score/120,4)});spawn=0}
+x.clearRect(0,0,c.width,c.height);x.strokeStyle="#1d2b1d";x.lineWidth=1;for(let i=0;i<22;i++){x.beginPath();x.moveTo(i*35,0);x.lineTo(i*35,c.height);x.stroke()}
+x.fillStyle="#c5f467";x.fillRect(player.x,player.y,player.w,player.h);x.fillStyle="#eaffc5";x.fillRect(player.x+player.w-10,player.y+4,5,4);
+for(let b of blocks){b.y+=b.s*dt;x.fillStyle="#79b64a";x.fillRect(b.x,b.y,b.w,b.h);if(player.x<b.x+b.w&&player.x+player.w>b.x&&player.y<b.y+b.h&&player.y+player.h>b.y){running=false;x.fillStyle="#e9f4df";x.font="bold 34px monospace";x.textAlign="center";x.fillText("GAME OVER",350,210);x.font="14px monospace";x.fillText("PRESS START TO TRY AGAIN",350,240);return}}
+blocks=blocks.filter(b=>b.y<c.height+30);score+=dt*.12;scoreEl.textContent=Math.floor(score);requestAnimationFrame(loop)}
+start.addEventListener("click",reset);x.fillStyle="#c5f467";x.font="18px monospace";x.textAlign="center";x.fillText("PRESS START TO PLAY",350,220);
+</script></body></html>

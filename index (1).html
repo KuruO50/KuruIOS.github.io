@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>OFFGRID. — Independent Game Arcade</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="OFFGRID home"><span class="brand-mark">O</span> OFFGRID<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="discover">Discover</button>
+      <button class="nav-link" data-view="new">New releases</button>
+      <button class="nav-link" data-view="library">All games</button>
+    </nav>
+    <div class="top-actions"><span class="status"><i></i> ARCADE ONLINE</span><button class="icon-button" id="aboutButton" aria-label="About OFFGRID">?</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT DISTRACTION</div>
+        <h1>PLAY<br><em>OUTSIDE</em><span class="hero-period">.</span></h1>
+        <p>A little corner of the internet for games worth getting lost in. Made independently. Played anywhere.</p>
+        <a class="hero-cta" href="#games">EXPLORE THE ARCADE <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Abstract arcade artwork">
+        <div class="art-grid"></div><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
+        <div class="art-orb"></div><div class="art-cross">+</div>
+        <div class="art-caption"><span>FIG. 001</span><span>NO RULES / JUST PLAY</span></div>
+      </div>
+      <div class="hero-index"><span>01</span> / 03</div>
+    </section>
+
+    <section class="ticker" aria-label="Arcade message"><div>INDEPENDENT GAMES <b>✳</b> NO DOWNLOAD REQUIRED <b>✳</b> MADE TO BE PLAYED <b>✳</b> INDEPENDENT GAMES <b>✳</b> NO DOWNLOAD REQUIRED <b>✳</b></div></section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading"><div><div class="eyebrow">THE COLLECTION / 2026</div><h2>THE ARCADE<span>.</span></h2></div><div class="game-count"><strong id="gameCount">00</strong> GAMES AVAILABLE</div></div>
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Find a game..." autocomplete="off"></label>
+        <div class="filters" id="filters"><button class="filter active" data-category="All">ALL</button><button class="filter" data-category="Action">ACTION</button><button class="filter" data-category="Arcade">ARCADE</button><button class="filter" data-category="Puzzle">PUZZLE</button></div>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>:(</span><h3>NOTHING HERE.</h3><p>Try another search or category.</p></div>
+    </section>
+
+    <section class="manifesto"><span class="manifesto-symbol">✳</span><div><div class="eyebrow">A SMALL INTERNET THING</div><h2>GOOD GAMES.<br><em>NO NOISE.</em></h2></div><p>OFFGRID is a home for small, original browser games. No installs, no waiting around. Pick something and play.</p></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">O</span> OFFGRID<span class="brand-dot">.</span></a><span>BUILT FOR THE LOVE OF PLAY.</span><span>© 2026 OFFGRID ARCADE</span></footer>
+
+  <div class="player-overlay" id="playerOverlay" aria-hidden="true">
+    <div class="player-top"><button id="backButton" class="back-button">← BACK TO ARCADE</button><div class="player-name" id="playerName">GAME TITLE</div><div class="player-controls"><button id="reloadButton" title="Restart game">↻</button><button id="fullscreenButton" title="Fullscreen">⛶</button></div></div>
+    <div class="player-frame-wrap"><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad" src="about:blank"></iframe></div>
+    <div class="player-bottom"><span id="playerCategory">ARCADE</span><span>HAVE FUN. TAKE YOUR TIME.</span></div>
+  </div>
+  <div class="modal" id="aboutModal" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="closeAbout">×</button><div class="eyebrow">ABOUT THIS PLACE</div><h2>WELCOME<br>OFFGRID<span>.</span></h2><p>An independent browser-game arcade. Every game lives in its own folder, so adding your next creation is easy.</p><button class="hero-cta" id="modalOkay">GOT IT <span>↗</span></button></div></div>
+  <script src="js/games.js"></script><script src="js/main.js"></script>
+</body>
+</html>
