@@ -81,12 +81,12 @@
     ];
 
     const osLoadingLines = [
-      '[0.01] Initializing KuruIOS kernel...',
+      '[0.01] Initializing kuru.ios kernel...',
       '[0.18] Configuring monochrome display driver (0px edge mode)...',
       '[0.42] Loading font subsystem: Arial...',
       '[0.69] Mounting left-side app rail...',
       '[0.95] Starting window compositor & wiggle hand cursor...',
-      '[1.24] Initializing Browser, Games, kuruChat, kuruGram...',
+      '[1.24] Initializing Games, kuruChat, kuruGram...',
       '[1.61] Connecting hourly community scheduler...',
       '[1.98] Launching desktop interface...',
       '[2.20] System ready.'
@@ -194,7 +194,7 @@
       }).join('');
     }
 
-    function toggleApp(id) {
+    function __toggleAppOrig(id) {
       const win = document.getElementById('win-' + id);
       const dock = document.getElementById('dock-' + id);
       if (!win) return;
@@ -217,7 +217,7 @@
       renderTaskbarTabs();
     }
 
-    function closeApp(id) {
+    function __closeAppOrig(id) {
       const win = document.getElementById('win-' + id);
       const dock = document.getElementById('dock-' + id);
       if (!win) return;
@@ -226,7 +226,7 @@
       renderTaskbarTabs();
     }
 
-    function minimizeApp(id) {
+    function __minimizeAppOrig(id) {
       const win = document.getElementById('win-' + id);
       if (!win) return;
       win.classList.add('minimized');
@@ -371,112 +371,14 @@
     /* =========================
        GAMES: SNAKE & TIC-TAC-TOE
        ========================= */
-    function switchGameTab(tab) { openGame(tab); }
-    showGameLibrary();
-
-    function showGameLibrary() {
-      document.getElementById('games-library').style.display = 'block';
-      document.getElementById('games-back').style.display = 'none';
-      ['game-snake','game-ttt','game-neon'].forEach(id => document.getElementById(id).style.display = 'none');
-    }
-    function openGame(tab) {
-      const panels = { snake: 'game-snake', ttt: 'game-ttt', neon: 'game-neon' };
-      if (!panels[tab]) return;
-      document.getElementById('games-library').style.display = 'none';
-      document.getElementById('games-back').style.display = 'block';
-      for (const k in panels) document.getElementById(panels[k]).style.display = k === tab ? 'flex' : 'none';
+    function switchGameTab(tab) {
+      document.getElementById('tab-snake').classList.toggle('active', tab === 'snake');
+      document.getElementById('tab-ttt').classList.toggle('active', tab === 'ttt');
+      document.getElementById('game-snake').style.display = tab === 'snake' ? 'flex' : 'none';
+      document.getElementById('game-ttt').style.display = tab === 'ttt' ? 'flex' : 'none';
       if (tab === 'snake') drawSnake();
-      else if (tab === 'ttt') renderTTT();
-      else drawNeon();
+      else renderTTT();
     }
-    function setGameCat(btn) {
-      document.querySelectorAll('.gchip').forEach(b => b.classList.toggle('active', b === btn));
-      filterGames();
-    }
-    function filterGames() {
-      const cat = document.querySelector('.gchip.active').dataset.cat;
-      const q = document.getElementById('games-search').value.trim().toLowerCase();
-      let shown = 0;
-      document.querySelectorAll('#games-grid .gcard').forEach(c => {
-        const ok = (cat === 'All' || c.dataset.cat === cat) && c.dataset.title.includes(q);
-        c.style.display = ok ? '' : 'none';
-        if (ok) shown++;
-      });
-      document.getElementById('games-empty').style.display = shown ? 'none' : 'block';
-    }
-
-    /* =========================
-       NEON DASH (from OFFGRID arcade)
-       ========================= */
-    const nCanvas = document.getElementById('neon-canvas');
-    const nCtx = nCanvas.getContext('2d');
-    let neon = null, neonTimer = null, neonKeys = { left: false, right: false };
-    function neonReset() {
-      neon = { x: 100, y: 205, w: 40, h: 14, blocks: [], score: 0, spawn: 0, alive: true, running: true };
-    }
-    function drawNeon(msg) {
-      nCtx.clearRect(0, 0, nCanvas.width, nCanvas.height);
-      nCtx.strokeStyle = '#1d2b1d'; nCtx.lineWidth = 1;
-      for (let i = 0; i < 8; i++) { nCtx.beginPath(); nCtx.moveTo(i * 35, 0); nCtx.lineTo(i * 35, nCanvas.height); nCtx.stroke(); }
-      if (!neon) {
-        nCtx.fillStyle = '#c5f467'; nCtx.font = '14px monospace'; nCtx.textAlign = 'center';
-        nCtx.fillText('PRESS START', 120, 120); return;
-      }
-      nCtx.fillStyle = '#c5f467'; nCtx.fillRect(neon.x, neon.y, neon.w, neon.h);
-      nCtx.fillStyle = '#79b64a';
-      for (const b of neon.blocks) nCtx.fillRect(b.x, b.y, b.w, b.h);
-      if (msg) {
-        nCtx.fillStyle = '#e9f4df'; nCtx.font = 'bold 20px monospace'; nCtx.textAlign = 'center';
-        nCtx.fillText('GAME OVER', 120, 110);
-        nCtx.font = '11px monospace'; nCtx.fillText('PRESS START TO RETRY', 120, 130);
-      }
-    }
-    function neonTick() {
-      if (!neon || !neon.running) return;
-      if (neonKeys.left || neonKeys.right) {
-        neon.x += (neonKeys.right ? 4 : -4);
-      }
-      neon.x = Math.max(0, Math.min(nCanvas.width - neon.w, neon.x));
-      neon.spawn++;
-      if (neon.spawn > 22) {
-        neon.blocks.push({ x: Math.random() * (nCanvas.width - 30), y: -20, w: 20 + Math.random() * 30, h: 14 + Math.random() * 14, s: 2 + Math.min(neon.score / 120, 3) });
-        neon.spawn = 0;
-      }
-      for (const b of neon.blocks) {
-        b.y += b.s;
-        if (neon.x < b.x + b.w && neon.x + neon.w > b.x && neon.y < b.y + b.h && neon.y + neon.h > b.y) {
-          neon.running = false; clearInterval(neonTimer); neonTimer = null;
-          drawNeon(true); return;
-        }
-      }
-      neon.blocks = neon.blocks.filter(b => b.y < nCanvas.height + 20);
-      neon.score += 0.12;
-      document.getElementById('neon-score').textContent = Math.floor(neon.score);
-      drawNeon(false);
-    }
-    function startNeon() {
-      neonReset();
-      document.getElementById('neon-score').textContent = 0;
-      if (neonTimer) clearInterval(neonTimer);
-      neonTimer = setInterval(neonTick, 16);
-      drawNeon(false);
-    }
-    function neonMove(dir) {
-      if (!neon || !neon.running) return;
-      neon.x += dir * 14;
-      neon.x = Math.max(0, Math.min(nCanvas.width - neon.w, neon.x));
-    }
-    addEventListener('keydown', e => {
-      if (document.getElementById('game-neon').style.display !== 'flex') return;
-      const k = e.key.toLowerCase();
-      if (k === 'arrowleft' || k === 'a') { neonKeys.left = true; e.preventDefault(); }
-      if (k === 'arrowright' || k === 'd') { neonKeys.right = true; e.preventDefault(); }
-    });
-    addEventListener('keyup', e => {
-      const k = e.key.toLowerCase();
-      if (k === 'arrowleft' || k === 'a') neonKeys.left = false;
-      if (k === 'arrowright' || k === 'd') neonKeys.right = false;
-    });
 
     const sCanvas = document.getElementById('snake-canvas');
     const sCtx = sCanvas.getContext('2d');
@@ -714,7 +616,7 @@
         <div class="browser-internal">
           <h3>kuru.net/wiki — Quick Guide</h3>
           <p style="margin:8px 0;font-size:12px;">
-            Welcome to the minimal encyclopedia inside KuruIOS. You can type any real URL (like <strong>example.com</strong> or <strong>en.wikipedia.org</strong>) into the address bar above.
+            Welcome to the minimal encyclopedia inside kuru.ios. You can type any real URL (like <strong>example.com</strong> or <strong>en.wikipedia.org</strong>) into the address bar above.
           </p>
           <p style="font-size:12px;">
             If a site blocks embedding with X-Frame-Options, use the <strong>Open in New Tab ↗</strong> button in the bottom bar.
@@ -954,7 +856,7 @@
     /* =========================
        OPTIONAL APPS (DOWNLOADS)
        ========================= */
-    const coreApps = ['notes', 'terminal', 'settings', 'browser', 'tapes'];
+    const coreApps = ['notes', 'terminal', 'settings', 'tapes'];
     const optionalApps = [
       { id: 'about', label: 'My Computer', desc: 'System info & OS details' },
       { id: 'files', label: 'Files', desc: 'File explorer & hidden folders' },
@@ -1036,7 +938,7 @@
         lines: [
           'archive zero four verified.',
           'every slow reply in kuruChat was a breadcrumb.',
-          'thank you for booting KuruIOS.'
+          'thank you for booting kuru.ios.'
         ]
       }
     ];
@@ -1435,7 +1337,7 @@
       'i swear my CRT hums louder after midnight',
       'did you check the Downloads page yet?',
       'someone left a tape near /log_01 i think',
-      'lol classic KuruIOS'
+      'lol classic kuru.ios'
     ];
 
     function renderChat() {
@@ -1532,7 +1434,7 @@
        FILES APP (.hidden FOLDER)
        ========================= */
     const vfs = {
-      'readme.txt': 'KuruIOS SYSTEM 95\n\nWelcome. Core apps are pre-installed.\nExtra apps can be downloaded from kuru.net/downloads.',
+      'readme.txt': 'kuru.ios SYSTEM 95\n\nWelcome. Core apps are pre-installed.\nExtra apps can be downloaded from kuru.net/downloads.',
       'notes_backup.txt': 'reminder: listen to 104.7 FM on kuru.net/radio.',
       'system_log.dat': '[03:14] CRT scan nominal\n[03:15] detected folder: .hidden (LOCKED)'
     };
@@ -1593,7 +1495,7 @@
        ========================= */
     const termOut = document.getElementById('term-output');
     if (termOut) {
-      termOut.textContent = 'KuruIOS Terminal [v1.0]\nType "help" for commands.\n\n';
+      termOut.textContent = 'kuru.ios Terminal [v1.0]\nType "help" for commands.\n\n';
     }
 
     function printTerm(text) {
@@ -1607,7 +1509,7 @@
       const input = document.getElementById('term-input');
       const raw = (input?.value || '').trim();
       if (!raw) return;
-      printTerm(`kuru@kuruios:~$ ${raw}`);
+      printTerm(`kuru@ios:~$ ${raw}`);
       input.value = '';
 
       const cmd = raw.toLowerCase();
@@ -1618,7 +1520,7 @@
       } else if (cmd === 'ls -a') {
         printTerm([...Object.keys(vfs), '.hidden/'].join('  '));
       } else if (cmd === 'whoami') {
-        printTerm('guest (KuruIOS)');
+        printTerm('guest (kuru.ios)');
       } else if (cmd === 'date') {
         printTerm(new Date().toString());
       } else if (cmd === 'clear') {
@@ -1858,3 +1760,162 @@
     renderFiles();
     renderTaskbarTabs();
   
+    /* ===== KuruIOS overrides: no browser, 3D game ring ===== */
+    function toggleApp(id) { if (id === 'browser') return; return __toggleAppOrig(id); }
+    function renderBrowserUrl() {}
+    function browserNavigate() {}
+
+    const GAME_RING = [
+      { id: 'pacman', path: 'games/pac-man-vs/index.html', title: 'Pac Man Vs.', sym: '<svg viewBox="0 0 60 60" width="84" height="84" style="filter:url(#wiggle-filter)"><path d="M30 30 L55 17 A26 26 0 1 0 55 43 Z" fill="#000"/></svg>', desc: 'Eat every dot. Dodge the ghosts.' }
+    ];
+    let ringIndex = 0;
+    function buildRing() {
+      const ring = document.getElementById('ring');
+      ring.innerHTML = GAME_RING.map((g, i) => `
+        <div class="ring-card" data-i="${i}" onclick="ringClick(${i})">
+          <div class="ring-thumb">${g.sym}</div>
+          <div class="ring-title">${g.title}</div>
+          <div class="ring-desc">${g.desc}</div>
+        </div>`).join('');
+      updateRing();
+    }
+    function updateRing() {
+      const n = GAME_RING.length;
+      document.querySelectorAll('.ring-card').forEach((card, i) => {
+        // offset from the selected card, wrapped so the row loops
+        let off = i - ringIndex;
+        if (off > n / 2) off -= n;
+        if (off < -n / 2) off += n;
+        const abs = Math.abs(off);
+        const x = off * 200;
+        const rot = off === 0 ? 0 : (off > 0 ? -32 : 32);
+        const z = off === 0 ? 60 : -80;
+        const scale = off === 0 ? 1 : 0.8;
+        card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
+        card.style.opacity = abs > 1 ? 0 : (abs === 1 ? 0.7 : 1);
+        card.style.zIndex = 10 - abs;
+        card.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+        card.classList.toggle('front', off === 0);
+      });
+      document.getElementById('ring-name').textContent = GAME_RING[ringIndex].title.toUpperCase();
+    }
+    function ringStep(dir) {
+      const n = GAME_RING.length;
+      ringIndex = (ringIndex + dir + n) % n;
+      updateRing();
+    }
+    function ringClick(i) {
+      if (i !== ringIndex) { ringIndex = i; updateRing(); return; }
+      ringPlay();
+    }
+    function ringPlay() { openGame(GAME_RING[ringIndex].id); }
+    function showRing() {
+      document.getElementById('games-library').style.display = 'block';
+      document.getElementById('games-back').style.display = 'none';
+      ['game-snake', 'game-ttt', 'game-neon'].forEach(id => document.getElementById(id).style.display = 'none');
+    }
+    function __showGamePanelOld(id) {
+      document.getElementById('games-library').style.display = 'none';
+      document.getElementById('games-back').style.display = 'block';
+      const panels = { snake: 'game-snake', ttt: 'game-ttt', neon: 'game-neon' };
+      for (const k in panels) document.getElementById(panels[k]).style.display = k === id ? (k === 'neon' ? 'block' : 'flex') : 'none';
+      if (id === 'snake') drawSnake();
+      if (id === 'ttt') renderTTT();
+    }
+    let loadTimer = null;
+    function __openGameOld(id) {
+      const game = GAME_RING.find(g => g.id === id);
+      const loader = document.getElementById('game-loader');
+      document.getElementById('loader-game').textContent = game.title.toUpperCase();
+      const fill = document.getElementById('loader-fill');
+      const pct = document.getElementById('loader-pct');
+      let p = 0;
+      fill.style.width = '0%'; pct.textContent = '0%';
+      loader.classList.add('show');
+      clearInterval(loadTimer);
+      loadTimer = setInterval(() => {
+        p = Math.min(100, p + 4 + Math.random() * 6);
+        fill.style.width = p + '%'; pct.textContent = Math.floor(p) + '%';
+        if (p >= 100) {
+          clearInterval(loadTimer); loadTimer = null;
+          setTimeout(() => { loader.classList.remove('show'); showGamePanel(id); }, 250);
+        }
+      }, 90);
+    }
+    function switchGameTab(tab) { openGame(tab); }
+    function showGamePanel(id) {
+      document.getElementById('games-library').style.display = 'none';
+      document.getElementById('games-back').style.display = 'block';
+      ['game-snake', 'game-ttt', 'game-pacman'].forEach(p => document.getElementById(p).style.display = 'none');
+      document.getElementById('game-pacman').style.display = 'block';
+    }
+    function openGame(id) {
+      const loader = document.getElementById('game-loader');
+      document.getElementById('loader-game').textContent = 'PAC MAN VS.';
+      const fill = document.getElementById('loader-fill');
+      const pct = document.getElementById('loader-pct');
+      let p = 0;
+      fill.style.width = '0%'; pct.textContent = '0%';
+      loader.classList.add('show');
+      clearInterval(loadTimer);
+      loadTimer = setInterval(() => {
+        p = Math.min(100, p + 4 + Math.random() * 6);
+        fill.style.width = p + '%'; pct.textContent = Math.floor(p) + '%';
+        if (p >= 100) {
+          clearInterval(loadTimer); loadTimer = null;
+          setTimeout(() => { loader.classList.remove('show'); showGamePanel(id); }, 250);
+        }
+      }, 90);
+    }
+    // Optional apps used to be installed from the removed browser; make them available now.
+    installedApps = ['games', 'chat', 'gram', 'weather', 'calc'];
+    renderInstalledApps();
+    buildRing();
+
+    /* ===== Launch: card glows, then the game opens fullscreen ===== */
+    function openGame(id) {
+      const game = GAME_RING.find(g => g.id === id);
+      const card = document.querySelector('.ring-card.front');
+      if (card) card.classList.add('launch');
+      setTimeout(() => document.getElementById('fs-glow').classList.add('show'), 450);
+      setTimeout(() => runFullscreenLoader(game), 900);
+    }
+    function runFullscreenLoader(game) {
+      const loader = document.getElementById('fs-loader');
+      const fill = document.getElementById('fs-fill');
+      const pct = document.getElementById('fs-pct');
+      document.getElementById('fs-loader-name').textContent = game.title.toUpperCase();
+      loader.classList.add('show');
+      let p = 0;
+      clearInterval(loadTimer);
+      loadTimer = setInterval(() => {
+        p = Math.min(100, p + 3 + Math.random() * 6);
+        fill.style.width = p + '%'; pct.textContent = Math.floor(p) + '%';
+        if (p >= 100) {
+          clearInterval(loadTimer); loadTimer = null;
+          setTimeout(() => {
+            loader.classList.remove('show');
+            document.getElementById('fs-frame').src = game.path;
+            document.getElementById('fs-game').classList.add('show');
+          }, 300);
+        }
+      }, 90);
+    }
+    function closeFullscreen() {
+      document.getElementById('fs-game').classList.remove('show');
+      document.getElementById('fs-frame').src = 'about:blank';
+      document.getElementById('fs-glow').classList.remove('show');
+      document.querySelectorAll('.ring-card.launch').forEach(c => c.classList.remove('launch'));
+      updateRing();
+    }
+
+    /* ===== Games is part of the desktop; clock only ===== */
+    function closeApp(id) { if (id === 'games') return; return __closeAppOrig(id); }
+    function minimizeApp(id) { if (id === 'games') return; return __minimizeAppOrig(id); }
+    function updateKuruClock() {
+      const el = document.getElementById('kuru-clock');
+      if (el) el.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    updateKuruClock();
+    setInterval(updateKuruClock, 15000);
+    toggleApp('games');

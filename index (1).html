@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="color-scheme" content="only light">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KuruIOS</title>
+  <title>kuru.ios</title>
   
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -77,9 +78,9 @@
         </g>
       </svg>
 
-      <div id="crt-screen" role="button" tabindex="0" aria-label="Boot KuruIOS">
+      <div id="crt-screen" role="button" tabindex="0" aria-label="Boot kuru.ios">
         <div id="boot-prompt">
-          boot KuruIOS<span class="blink">_</span>
+          boot kuru.ios<span class="blink">_</span>
           <span>[ click screen to start ]</span>
         </div>
         <div id="blue-code"></div>
@@ -102,7 +103,7 @@
         <line x1="28" y1="68" x2="52" y2="68" stroke="currentColor" stroke-width="4"/>
         <line x1="40" y1="58" x2="40" y2="68" stroke="currentColor" stroke-width="4"/>
       </svg>
-      <div class="desktop-watermark-title">KuruIOS</div>
+      <div class="desktop-watermark-title">kuru.ios</div>
       <div class="desktop-watermark-sub">SYSTEM 95</div>
     </div>
 
@@ -120,10 +121,7 @@
         <div class="d-icon-box">S</div>
         <div class="d-icon-label">Settings</div>
       </div>
-      <div class="desktop-icon" id="dock-browser" onclick="toggleApp('browser')">
-        <div class="d-icon-box">W</div>
-        <div class="d-icon-label">kuru.net</div>
-      </div>
+      
       <div class="desktop-icon" id="dock-tapes" onclick="toggleApp('tapes')">
         <div class="d-icon-box">▮▮</div>
         <div class="d-icon-label">Tapes</div>
@@ -172,12 +170,12 @@
           <div class="title">About</div>
         </div>
         <div class="window-body">
-          <h3 style="margin-bottom: 8px;">KuruIOS</h3>
+          <h3 style="margin-bottom: 8px;">kuru.ios</h3>
           <p style="margin-bottom: 10px;">
             Minimalist black-and-white operating system with sharp 0px edges, Arial font, a live wiggle-lined hand cursor, and smooth window animations.
           </p>
           <p style="font-size: 12px;">
-            Use the app rail on the left to open Notes, Calculator, Games, Browser, kuruChat, kuruGram, Weather, and Settings.
+            Use the app rail on the left to open Notes, Calculator, Games, kuruChat, kuruGram, Weather, and Settings.
           </p>
         </div>
       </div>
@@ -234,7 +232,7 @@
       </div>
 
       <!-- Games -->
-      <div class="window" id="win-games" style="top: 24px; left: 110px; width: 560px; min-height: 480px;">
+      <div class="window" id="win-games" style="top: 20px; left: 80px; width: 580px; min-height: 480px;">
         <div class="titlebar" data-window="win-games">
           <div class="win-controls">
             <div class="ctrl-btn" onclick="closeApp('games')" title="Close">×</div>
@@ -243,45 +241,24 @@
           </div>
           <div class="title">Games</div>
         </div>
-        <div class="window-body" style="display:flex;flex-direction:column;align-items:center;">
-          <div id="games-library" style="width:100%;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;padding:14px;">
-            <div style="background:#000;color:#fff;font-weight:bold;font-size:14px;padding:6px 10px;margin:-14px -14px 12px;">KuruIOS Games &nbsp;&nbsp;<span style="float:right;">_ □ ×</span></div>
-            <div style="font-size:12px;margin-bottom:12px;">Browser games. No downloads. Pick one and play.</div>
-            <input id="games-search" type="text" placeholder="Search games..." oninput="filterGames()" style="width:100%;border:2px solid #000;padding:7px 9px;font-size:13px;margin-bottom:10px;background:#fff;color:#000;" />
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
-              <button type="button" class="gchip active" data-cat="All" onclick="setGameCat(this)">All</button>
-              <button type="button" class="gchip" data-cat="Classic" onclick="setGameCat(this)">Classic</button>
-              <button type="button" class="gchip" data-cat="Puzzle" onclick="setGameCat(this)">Puzzle</button>
-              <button type="button" class="gchip" data-cat="Board" onclick="setGameCat(this)">Board</button>
-              <button type="button" class="gchip" data-cat="Action" onclick="setGameCat(this)">Action</button>
+        <div class="window-body" style="display:flex;flex-direction:column;align-items:center;position:relative;">
+          <div id="games-library" style="width:100%;">
+            <div class="ring-stage">
+              <div class="ring" id="ring"></div>
             </div>
-            <div id="games-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;">
-              <div class="gcard" data-id="snake" data-cat="Classic" data-title="snake" onclick="openGame('snake')">
-                <div class="gthumb">S<span class="gbadge">Classic</span></div>
-                <div class="gtitle">Snake</div>
-                <div class="gdesc">Grow your snake by eating apples. Don't hit the walls.</div>
-              </div>
-              <div class="gcard" data-id="ttt" data-cat="Board" data-title="tic-tac-toe" onclick="openGame('ttt')">
-                <div class="gthumb">✕ ○<span class="gbadge">Board</span></div>
-                <div class="gtitle">Tic-Tac-Toe</div>
-                <div class="gdesc">Three in a row against a friend or the board.</div>
-              </div>
-              <div class="gcard" data-id="neon" data-cat="Action" data-title="neon dash" onclick="openGame('neon')">
-                <div class="gthumb">◆<span class="gbadge">Action</span></div>
-                <div class="gtitle">Neon Dash</div>
-                <div class="gdesc">Dodge, weave and survive the glowing rush.</div>
-              </div>
+            <div class="ring-controls">
+              <button type="button" class="bw-btn" onclick="ringStep(-1)">◀</button>
+              <button type="button" class="bw-btn" id="ring-play" onclick="ringPlay()">PLAY</button>
+              <button type="button" class="bw-btn" onclick="ringStep(1)">▶</button>
             </div>
-            <div id="games-empty" style="display:none;text-align:center;padding:24px;font-size:13px;">No games found.</div>
+            <div class="ring-name" id="ring-name"></div>
           </div>
 
-          <div id="games-back" style="display:none;width:100%;padding:8px 10px;">
-            <button type="button" class="bw-btn" onclick="showGameLibrary()">← All games</button>
+          <div id="games-back" style="display:none;width:100%;padding:6px 10px;">
+            <button type="button" class="bw-btn" onclick="showRing()">← Games</button>
           </div>
 
-          
-
-          <div id="game-snake" class="snake-wrap">
+          <div id="game-snake" class="snake-wrap" style="display:none;">
             <div class="snake-topbar">
               <span>Score: <span id="snake-score">0</span></span>
               <button type="button" class="bw-btn" id="snake-start-btn" onclick="startSnake()">Start Game</button>
@@ -298,55 +275,27 @@
             <div style="font-size:11px;">Arrow Keys, WASD, or D-pad buttons.</div>
           </div>
 
-          <div id="game-neon" style="display:none;width:100%;height:440px;">
-            <iframe src="games/neon-dash/index.html" title="Neon Dash" style="width:100%;height:100%;border:2px solid #000;"></iframe>
-          </div>
-
-          <div id="game-ttt" class="ttt-wrap">
+          <div id="game-ttt" class="ttt-wrap" style="display:none;">
             <div id="ttt-status" style="font-size:13px;font-weight:700;">Your turn (X)</div>
             <div class="ttt-board" id="ttt-board"></div>
             <button type="button" class="bw-btn" onclick="resetTTT()">Reset</button>
+          </div>
+
+          <div id="game-pacman" style="display:none;width:100%;height:440px;">
+            <iframe src="games/pac-man-vs/index.html" title="Pac Man Vs." style="width:100%;height:100%;border:2px solid #000;"></iframe>
+          </div>
+
+          <div id="game-loader">
+            <div class="loader-label">LOADING</div>
+            <div class="loader-game" id="loader-game">GAME</div>
+            <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+            <div class="loader-pct" id="loader-pct">0%</div>
           </div>
         </div>
       </div>
 
       <!-- Real Browser -->
-      <div class="window" id="win-browser" style="top: 20px; left: 50px; width: 560px; height: 440px;">
-        <div class="titlebar" data-window="win-browser">
-          <div class="win-controls">
-            <div class="ctrl-btn" onclick="closeApp('browser')" title="Close">×</div>
-            <div class="ctrl-btn" onclick="minimizeApp('browser')" title="Minimize">_</div>
-            <div class="ctrl-btn" onclick="maximizeApp('browser')" title="Maximize">□</div>
-          </div>
-          <div class="title">kuru.net Browser</div>
-        </div>
-        <div class="window-body browser-body">
-          <form class="browser-toolbar" onsubmit="browserGoFromBar(event)">
-            <button type="button" class="bw-btn" onclick="browserBack()" title="Back">←</button>
-            <button type="button" class="bw-btn" onclick="browserForward()" title="Forward">→</button>
-            <button type="button" class="bw-btn" onclick="browserReload()" title="Reload">↻</button>
-            <button type="button" class="bw-btn" onclick="browserNavigate('kuru.net/home')" title="Home">Home</button>
-            <input type="text" class="bw-input browser-address" id="browser-url" value="kuru.net/home" placeholder="Enter URL or search..." autocomplete="off" />
-            <button type="submit" class="bw-btn">Go</button>
-          </form>
-          <div class="browser-bookmarks">
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/home')">Home</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/downloads')">downloads</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/art')">art</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/wiki')">wiki</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/radio')">radio</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/guestbook')">guestbook</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/zine')">zine</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/arcade')">arcade</button>
-            <button type="button" class="bw-btn" style="padding:2px 6px;font-size:11px;" onclick="browserNavigate('kuru.net/webring')">webring</button>
-          </div>
-          <div class="browser-viewport" id="browser-viewport"></div>
-          <div class="browser-notice" id="browser-notice">
-            <span id="browser-status-text">Ready. Internal page loaded.</span>
-            <a id="browser-external-link" href="https://example.com" target="_blank" rel="noopener noreferrer" style="color:var(--fg);font-weight:700;display:none;">Open in New Tab ↗</a>
-          </div>
-        </div>
-      </div>
+      
 
       <!-- kuruChat (Slow AI NPCs) -->
       <div class="window" id="win-chat" style="top: 40px; left: 140px; width: 420px; height: 390px;">
@@ -507,7 +456,7 @@
           <div class="term-shell" onclick="document.getElementById('term-input').focus()">
             <div class="term-output" id="term-output"></div>
             <form class="term-input-row" onsubmit="handleTerminalSubmit(event)">
-              <span class="term-prompt">kuru@kuruios:~$</span>
+              <span class="term-prompt">kuru@ios:~$</span>
               <input type="text" class="term-input" id="term-input" autocomplete="off" spellcheck="false" />
             </form>
           </div>
@@ -591,7 +540,7 @@
 
     <!-- Start Menu Popup -->
     <div class="start-menu" id="start-menu">
-      <div class="start-menu-header">KuruIOS 95</div>
+      <div class="start-menu-header">kuru.ios 95</div>
       <div id="start-menu-items"></div>
     </div>
 
@@ -603,7 +552,19 @@
     </div>
   </div>
 
-  <script src="js/games.js"></script>
   <script src="js/main.js"></script>
+
+<div id="fs-glow"></div>
+<div id="fs-loader">
+  <div class="loader-label">LOADING</div>
+  <div class="loader-game" id="fs-loader-name">PAC MAN VS.</div>
+  <div class="loader-bar"><div class="loader-fill" id="fs-fill"></div></div>
+  <div class="loader-pct" id="fs-pct">0%</div>
+</div>
+<div id="fs-game">
+  <button id="fs-exit" type="button" onclick="closeFullscreen()">✕ EXIT</button>
+  <iframe id="fs-frame" title="Game"></iframe>
+</div>
+<div id="kuru-clock">--:--</div>
 </body>
 </html>
