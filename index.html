@@ -1319,6 +1319,64 @@
     #arc-clock .cf-dot { fill: #fff; }
     #clock-digital { font: bold 13px "Courier New", monospace; letter-spacing: 1px; margin-top: 6px; }
 
+    /* ===== Tabs, DESKTOP (KuruEdge) and MEDIA (downloads) ===== */
+    .arc-tabs { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; }
+    .arc-tab { background: none; border: 0; color: #fff; opacity: .4; font: bold 22px Arial, sans-serif; letter-spacing: 8px; cursor: pointer; padding: 4px 2px 6px; border-bottom: 3px solid transparent; }
+    .arc-tab:hover { opacity: .8; }
+    .arc-tab.on { opacity: 1; border-bottom-color: #fff; }
+    .arc-tab.new::after { content: ''; display: inline-block; width: 8px; height: 8px; background: #fff; margin-left: 8px; vertical-align: middle; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    #arc-sub { font-size: 10px; letter-spacing: 4px; opacity: .5; margin-top: 4px; }
+    .arc-view { display: none; flex: 1; flex-direction: column; min-height: 0; }
+    .arc-view.on { display: flex; }
+
+    .kd-desk { flex: 1; position: relative; margin: 6px 14px 0; padding: 18px; background-color: #080808; background-image: radial-gradient(#222 1px, transparent 1px); background-size: 16px 16px; border: 2px solid #1e1e1e; min-height: 340px; }
+    .kd-icon { width: 96px; background: none; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font: bold 12px Arial, sans-serif; letter-spacing: 1px; }
+    .kd-glyph { width: 64px; height: 64px; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; font: bold 36px "Courier New", monospace; box-shadow: 3px 3px 0 #444; }
+    .kd-icon:hover .kd-glyph { background: #000; color: #fff; outline: 2px solid #fff; }
+    .kd-window { position: absolute; inset: 18px; background: #f2f2f2; color: #000; border: 3px solid #fff; box-shadow: 6px 6px 0 #444; display: flex; flex-direction: column; }
+    .kd-window[hidden] { display: none; }
+    .kd-bar { background: #000; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font: bold 12px Arial, sans-serif; letter-spacing: 2px; }
+    .kd-bar button { background: #fff; color: #000; border: 0; font: bold 12px Arial, sans-serif; padding: 2px 9px; cursor: pointer; }
+    .kd-page { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px; }
+    .kd-logo { font: bold 56px Arial, sans-serif; letter-spacing: -2px; }
+    .kd-logo span { color: #555; }
+    .kd-search { display: flex; width: min(560px, 90%); border: 2px solid #000; box-shadow: 4px 4px 0 #444; }
+    .kd-search input { flex: 1; min-width: 0; border: 0; padding: 12px 14px; font: 16px "Courier New", monospace; outline: none; background: #fff; color: #000; }
+    .kd-search button { border: 0; border-left: 2px solid #000; background: #000; color: #fff; padding: 0 18px; font: bold 13px Arial, sans-serif; cursor: pointer; }
+    .kd-search button:hover { background: #fff; color: #000; }
+    .kd-note { font: 11px "Courier New", monospace; color: #555; min-height: 14px; text-align: center; }
+    .kd-window.results .kd-page { justify-content: flex-start; padding: 16px 22px; gap: 12px; overflow-y: auto; }
+    .kd-window.results .kd-logo { font-size: 30px; }
+    .kd-window.results .kd-note { text-align: left; width: min(640px, 100%); }
+    #kd-results { width: min(640px, 100%); display: flex; flex-direction: column; gap: 16px; }
+    #kd-results[hidden] { display: none; }
+    .kd-res { display: block; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-family: Arial, sans-serif; color: #000; }
+    .kd-res:hover .kd-res-title { text-decoration: underline; }
+    .kd-res-url { font: 12px "Courier New", monospace; color: #2e7d32; }
+    .kd-res-title { font: bold 18px Arial, sans-serif; color: #000; margin-top: 2px; }
+    .kd-res-snip { font: 13px Arial, sans-serif; color: #444; margin-top: 3px; }
+    .kd-empty { font: 13px Arial, sans-serif; color: #333; }
+    .kd-gg { align-self: flex-start; margin-top: 6px; border: 2px solid #000; background: #fff; color: #000; padding: 9px 14px; font: bold 12px Arial, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #444; }
+    .kd-gg:hover { background: #000; color: #fff; }
+
+    .md-wrap { flex: 1; margin: 6px 14px 0; background: #161616; border: 2px solid #fff; overflow-y: auto; display: flex; flex-direction: column; min-height: 340px; }
+    .md-head { background: #000; color: #fff; font: bold 16px Arial, sans-serif; letter-spacing: 2px; padding: 12px 16px; border-bottom: 2px solid #fff; }
+    .md-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; color: #fff; background: none; border: 0; border-bottom: 1px solid #333; width: 100%; text-align: left; cursor: pointer; font-family: Arial, sans-serif; }
+    .md-item:not(:disabled):hover { background: #2a2a2a; }
+    .md-item:disabled { cursor: default; }
+    .md-name { display: block; font-weight: bold; font-size: 14px; }
+    .md-sub { display: block; font: 11px "Courier New", monospace; color: #aaa; margin-top: 4px; }
+    .md-bar { display: block; width: 160px; height: 8px; border: 1px solid #fff; margin-top: 6px; overflow: hidden; }
+    .md-bar i { display: block; height: 100%; width: 0; background: #fff; animation: dl 1.8s linear forwards; }
+    @keyframes dl { to { width: 100%; } }
+    .md-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .md-back { background: #fff; color: #000; border: 0; font: bold 11px Arial, sans-serif; letter-spacing: 1px; padding: 5px 10px; cursor: pointer; }
+    .md-back:hover { background: #000; color: #fff; outline: 1px solid #fff; }
+    .md-file-kind { display: block; font: 10px "Courier New", monospace; color: #777; margin-top: 3px; letter-spacing: 1px; }
+    .md-empty { padding: 40px 16px; text-align: center; font: 12px "Courier New", monospace; color: #777; }
+    .md-empty.hide { display: none; }
+
     /* Loading: the console slot and the progress bar */
     #arc-import { position: fixed; inset: 0; z-index: 65; background: #000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
     #arc-import.show { display: flex; }
@@ -3673,7 +3731,15 @@
 
   <!-- ===== GAME SELECTION (3D viewport) ===== -->
   <div id="arc">
-    <header class="arc-top"><h1>GAMES</h1><p>SELECT A CARTRIDGE</p></header>
+    <header class="arc-top">
+      <nav class="arc-tabs">
+        <button type="button" class="arc-tab on" data-tab="games">GAMES</button>
+        <button type="button" class="arc-tab" data-tab="desktop">DESKTOP</button>
+        <button type="button" class="arc-tab" data-tab="media">MEDIA</button>
+      </nav>
+      <p id="arc-sub">SELECT A CARTRIDGE</p>
+    </header>
+    <div id="view-games" class="arc-view on">
     <main class="arc-stage" id="arc-stage">
         <canvas id="arc-canvas"></canvas>
         <div class="vp-frame"></div></main>
@@ -3685,6 +3751,35 @@
     <div class="arc-name" id="arc-name"></div>
     <div class="arc-desc" id="arc-desc"></div>
     <div class="arc-hint">◀ ▶ OR SCROLL TO CHOOSE · CLICK CART TO OPEN DOOR · ENTER TO PLAY · ESC TO EXIT</div>
+    </div>
+
+    <!-- DESKTOP: one app installed -->
+    <div id="view-desktop" class="arc-view">
+      <div class="kd-desk">
+        <button type="button" class="kd-icon" id="kd-open"><span class="kd-glyph">K</span><span>KuruEdge</span></button>
+        <div class="kd-window" id="kd-window" hidden>
+          <div class="kd-bar"><span>KuruEdge</span><button type="button" id="kd-close">×</button></div>
+          <div class="kd-page">
+            <div class="kd-logo">Kuru<span>Edge</span></div>
+            <form class="kd-search" id="kd-form" autocomplete="off">
+              <input id="kd-q" type="text" placeholder="Search KuruEdge" aria-label="Search KuruEdge">
+              <button type="submit">SEARCH</button>
+            </form>
+            <p class="kd-note" id="kd-note">Search KuruEdge, or jump out to Google.</p>
+            <div id="kd-results" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDIA: everything you have downloaded -->
+    <div id="view-media" class="arc-view">
+      <div class="md-wrap">
+        <div class="md-head" id="md-head"><span>Downloads</span></div>
+        <div id="md-list"></div>
+        <div class="md-empty" id="md-empty">Nothing here yet. Keep looking.</div>
+      </div>
+    </div>
   </div>
   <div id="arc-clock">
     <svg viewBox="0 0 100 100" id="clock-face">
@@ -3982,8 +4077,8 @@ window.GAMES = [
         scene = new THREE.Scene();
         scene.fog = new THREE.Fog(0x050505, 9, 20);
         camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-        camera.position.set(0, 0.7, 6.4);                  // fixed: the viewer cannot rotate the carts
-        camera.lookAt(0, -0.2, 0);
+        camera.position.set(0, 0.6, 4.9);                  // fixed: the viewer cannot rotate the carts (closer so the box fills more of the view)
+        camera.lookAt(0, -0.1, 0);
         scene.add(new THREE.AmbientLight(0xffffff, 0.9));
         const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(2, 4, 6); scene.add(sun);
         const grid = new THREE.GridHelper(40, 20, 0x262626, 0x161616); grid.position.y = -1.7; scene.add(grid);
@@ -3995,6 +4090,7 @@ window.GAMES = [
       function resize() {
         if (!renderer) return;
         const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
         renderer.setSize(w, h, false);
         camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
       }
@@ -4050,6 +4146,7 @@ window.GAMES = [
               setTimeout(() => {
                 stopMenuSfx();
                 imp.classList.remove('show');
+                clearFrame();
                 frame.src = games[idx].path;
                 player.classList.add('show');
               }, 400);
@@ -4061,7 +4158,7 @@ window.GAMES = [
 
       function closeGame() {
         player.classList.remove('show');
-        frame.src = 'about:blank';
+        clearFrame();
         imp.classList.remove('show'); impSlot.classList.remove('flash'); impFill.style.width = '0%';
         const u = carts[idx].userData;
         if (u.holder.parent !== u.pivot) {
@@ -4112,10 +4209,11 @@ window.GAMES = [
       $('arc-prev').addEventListener('click', () => step(-1));
       $('arc-next').addEventListener('click', () => step(1));
       $('arc-play').addEventListener('click', launch);
-      $('arc-exit').addEventListener('click', closeGame);
+      $('arc-exit').addEventListener('click', closePlayer);
       document.addEventListener('keydown', e => {
         if (!arc.classList.contains('on')) return;
-        if (player.classList.contains('show')) { if (e.key === 'Escape') closeGame(); return; }
+        if (player.classList.contains('show')) { if (e.key === 'Escape') closePlayer(); return; }
+        if (activeTab !== 'games') return;
         if (busy) return;
         if (e.key === 'ArrowLeft') step(-1);
         if (e.key === 'ArrowRight') step(1);
@@ -4226,6 +4324,208 @@ window.GAMES = [
         requestAnimationFrame(clockFrame);
       }
       clockFrame();
+
+
+      /* ---- Tabs: GAMES / DESKTOP / MEDIA ---- */
+      let activeTab = 'games';
+      function setTab(name) {
+        activeTab = name;
+        document.querySelectorAll('.arc-tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+        document.querySelectorAll('.arc-view').forEach(v => v.classList.toggle('on', v.id === 'view-' + name));
+        $('arc-sub').textContent = { games: 'SELECT A CARTRIDGE', desktop: '1 APP INSTALLED', media: 'DOWNLOADS' }[name];
+        if (name === 'games') resize();
+        if (name === 'media') {
+          document.querySelector('.arc-tab[data-tab="media"]').classList.remove('new');
+          mediaFolder = null;
+          renderMedia();
+        }
+        touch();
+      }
+      document.querySelectorAll('.arc-tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+      /* ---- Secrets: finding one starts a download; it opens from MEDIA once complete ---- */
+      const SECRETS = {
+        tinky_void: { title: 'Tinky Winky Void', kind: 'game',  path: 'secrets/tinky-void-with-song.html' },
+        pacman_void: { title: 'Pacman.exe',       kind: 'game',  path: 'secrets/pacman-void-final.html' },
+        tinky_tank:  { title: 'Tinky Tank',       kind: 'video', path: 'secrets/tinky-tank.mp4' },
+        secret_clip: { title: 'Secret Clip',      kind: 'video', path: 'secrets/secret-clip.mov' },
+        dod_audio:   { title: 'New Editor Software (DOD)', kind: 'audio', path: 'secrets/new-editor-software-dod.mp3' },
+        how_its_been: { title: "How It's Been Lately", kind: 'video', path: 'secrets/how-its-been-lately.mp4' },
+        snowy_holic: { title: 'SnowyHolic', kind: 'video', path: 'secrets/snowy-holic.mp4' }
+      };
+      // Search words that unlock a secret in KuruEdge
+      const SECRET_TRIGGERS = [{ words: 'tinky winky', id: 'tinky_void' }];
+      const FOLDER_SVG = '<svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 6h12l3 3h17v21H2z" fill="#c9a227"/><path d="M2 12h32v17H2z" fill="#f2c94c"/></svg>';
+      const downloads = [];   // { id, status: 'downloading' | 'complete' }
+      let secretOpen = false;
+
+      function startDownload(id) {
+        if (downloads.some(d => d.id === id)) return false;
+        downloads.push({ id, status: 'downloading' });
+        renderMedia();
+        setTimeout(() => {
+          const d = downloads.find(x => x.id === id);
+          if (d) d.status = 'complete';
+          if (activeTab !== 'media') document.querySelector('.arc-tab[data-tab="media"]').classList.add('new');
+          renderMedia();
+        }, 1800);
+        return true;
+      }
+
+      const FILE_SVG = '<svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M2 1h17l7 7v23H2z" fill="#d8d8d8"/><path d="M19 1v7h7" fill="#8a8a8a"/></svg>';
+      const KIND_LABEL = { game: 'GAME', video: 'VIDEO', audio: 'AUDIO' };
+      let mediaFolder = null;   // null = top level, otherwise the secret id of the open folder
+
+      function renderMedia() {
+        const list = $('md-list'), head = $('md-head'), empty = $('md-empty');
+
+        // Inside a folder: show its file(s). Clicking a file plays it.
+        if (mediaFolder) {
+          const s = SECRETS[mediaFolder];
+          head.innerHTML = '<span>Downloads / ' + s.title + '</span><button type="button" class="md-back" id="md-back">← BACK</button>';
+          $('md-back').addEventListener('click', () => { mediaFolder = null; renderMedia(); });
+          empty.classList.add('hide');
+          const fileName = s.path.split('/').pop();
+          list.innerHTML = `<button type="button" class="md-item" data-file="${mediaFolder}">
+            ${FILE_SVG}
+            <span>
+              <span class="md-name">${fileName}</span>
+              <span class="md-file-kind">${KIND_LABEL[s.kind]} FILE</span>
+            </span>
+          </button>`;
+          list.querySelectorAll('.md-item').forEach(b => b.addEventListener('click', () => openSecret(b.dataset.file)));
+          return;
+        }
+
+        // Top level: one folder per download
+        head.innerHTML = '<span>Downloads</span>';
+        empty.classList.toggle('hide', downloads.length > 0);
+        list.innerHTML = downloads.map(d => {
+          const s = SECRETS[d.id];
+          const done = d.status === 'complete';
+          return `<button type="button" class="md-item" data-id="${d.id}" ${done ? '' : 'disabled'}>
+            ${FOLDER_SVG}
+            <span>
+              <span class="md-name">${s.title}</span>
+              <span class="md-sub">${done ? 'Download complete' : 'Downloading…'}</span>
+              ${done ? '' : '<span class="md-bar"><i></i></span>'}
+            </span>
+          </button>`;
+        }).join('');
+        list.querySelectorAll('.md-item').forEach(b => b.addEventListener('click', () => {
+          mediaFolder = b.dataset.id;
+          renderMedia();
+        }));
+      }
+
+      function openSecret(id) {
+        const s = SECRETS[id];
+        if (!s) return;
+        secretOpen = true;
+        frame.allow = 'autoplay';
+        if (s.kind === 'game') {
+          frame.removeAttribute('srcdoc');
+          frame.src = s.path;
+        } else {
+          const media = s.kind === 'video'
+            ? `<video src="${s.path}" controls autoplay playsinline style="max-width:100%;max-height:100%"></video>`
+            : `<div style="font:bold 18px monospace;color:#fff;letter-spacing:3px;text-align:center"><div style="margin-bottom:18px">${s.title.toUpperCase()}</div><audio src="${s.path}" controls autoplay></audio></div>`;
+          frame.srcdoc = `<!doctype html><html><body style="margin:0;height:100vh;background:#000;display:flex;align-items:center;justify-content:center">${media}</body></html>`;
+        }
+        player.classList.add('show');
+        touch();
+      }
+
+      // Exit for either a game or a secret. Secrets never touch the carousel.
+      function closePlayer() {
+        if (secretOpen) {
+          secretOpen = false;
+          player.classList.remove('show');
+          clearFrame();
+          return;
+        }
+        closeGame();
+      }
+
+      /* ---- DESKTOP: one app, KuruEdge ---- */
+      const kdWin = $('kd-window'), kdForm = $('kd-form'), kdQ = $('kd-q'), kdNote = $('kd-note');
+      $('kd-open').addEventListener('click', () => { kdWin.hidden = false; kdQ.focus(); touch(); });
+      $('kd-close').addEventListener('click', () => { kdWin.hidden = true; });
+      // KuruEdge's own index. Results open things inside the arcade; Google is a separate button.
+      const KD_INDEX = [
+        { title: 'Pac Man Vs.', url: 'kuru.arcade / games / pac-man-vs',
+          snip: 'Play Against, Or Flee Against. A cartridge in the GAMES tab.',
+          keys: ['pac man', 'pacman', 'ghost', 'maze'], go: () => setTab('games') },
+        { title: 'Downloads', url: 'kuru.arcade / media',
+          snip: 'Everything you have downloaded or unlocked so far.',
+          keys: ['downloads', 'media', 'secrets'], go: () => setTab('media') },
+        { title: 'Tinky Winky Void', url: 'kuru.net / secrets / tinky-void', secret: 'tinky_void',
+          snip: '', keys: ['tinky winky'], go: () => setTab('media') },
+        { title: 'Pacman.exe', url: 'kuru.net / secrets / pacman-exe', secret: 'pacman_void',
+          snip: '', keys: ['pacman void', 'pac man void', 'pacman.exe'], go: () => setTab('media') },
+        { title: 'Tinky Tank', url: 'kuru.net / secrets / tinky-tank', secret: 'tinky_tank',
+          snip: '', keys: ['tinky tank'], go: () => setTab('media') },
+        { title: 'Secret Clip', url: 'kuru.net / secrets / clip', secret: 'secret_clip',
+          snip: '', keys: ['elgoon'], go: () => setTab('media') },
+        { title: "How It's Been Lately", url: 'kuru.net / secrets / depression', secret: 'how_its_been',
+          snip: '', keys: ['depression'], go: () => setTab('media') },
+        { title: 'SnowyHolic', url: 'kuru.net / secrets / snowyholic', secret: 'snowy_holic',
+          snip: '', keys: ['lunchmoney'], go: () => setTab('media') },
+        { title: 'New Editor Software (DOD)', url: 'kuru.net / secrets / dod-audio', secret: 'dod_audio',
+          snip: '', keys: ['die of death', 'dieofdeath', 'editor software'], go: () => setTab('media') }
+      ];
+
+      function kdEsc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+      function kdMatches(entry, norm) {
+        if (entry.keys.some(k => norm.includes(k))) return true;
+        if (entry.secret) return false;
+        return norm.split(' ').some(w => w.length >= 4 && entry.title.toLowerCase().includes(w));
+      }
+
+      const kdResults = $('kd-results');
+      kdForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = kdQ.value.trim();
+        if (!q) return;
+        const norm = q.toLowerCase().replace(/\s+/g, ' ');
+        kdWin.classList.add('results');
+
+        const hits = KD_INDEX.filter(entry => kdMatches(entry, norm));
+        const secretNotes = [];
+        hits.forEach(entry => {
+          if (entry.secret) {
+            const fresh = startDownload(entry.secret);
+            entry.snip = fresh ? 'Found a secret. Downloading to MEDIA now.' : 'Already downloaded. Open it from MEDIA.';
+          }
+        });
+
+        let html = '';
+        if (hits.length) {
+          html = hits.map((entry, i) =>
+            `<button type="button" class="kd-res" data-i="${KD_INDEX.indexOf(entry)}">` +
+            `<div class="kd-res-url">${kdEsc(entry.url)}</div>` +
+            `<div class="kd-res-title">${kdEsc(entry.title)}</div>` +
+            `<div class="kd-res-snip">${kdEsc(entry.snip)}</div></button>`
+          ).join('');
+          kdNote.textContent = hits.length + (hits.length === 1 ? ' result' : ' results') + ' on KuruEdge for "' + q + '"';
+        } else {
+          html = `<div class="kd-empty">No KuruEdge results for "${kdEsc(q)}".</div>`;
+          kdNote.textContent = '0 results on KuruEdge';
+        }
+        html += `<button type="button" class="kd-gg" id="kd-gg">Search "${kdEsc(q)}" on Google ↗</button>`;
+
+        kdResults.innerHTML = html;
+        kdResults.hidden = false;
+        kdResults.querySelectorAll('.kd-res').forEach(b =>
+          b.addEventListener('click', () => KD_INDEX[+b.dataset.i].go()));
+        $('kd-gg').addEventListener('click', () =>
+          window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener'));
+        kdQ.select();
+        touch();
+      });
+
+      renderMedia();
 
       window.showArcade = function () {
         arc.classList.add('on');
