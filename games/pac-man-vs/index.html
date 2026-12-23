@@ -6596,6 +6596,12 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
       maze7: ['Toy Box', 'Toy Box Maze']
     };
     const TA_FILES={waka:'Eat Pellet',eatGhost:'Ghost Chomp',scared:'Scared Ghosts',jump:'Jump',intro:'Intro',count:'Count',clear:'Clear Maze',timeUp:'Round Time Over',extra:'Extra Life',awaken:'Ghost Awaken',ambience:'Ghost Ambience',cutscene:'Cutscene Intermission'};
+    const TA_FILENAMES=new Set([
+      '03. Pac Rainbow.mp3','New Maze Wave.wav','EatPellet.wav','Ghost Chomp.wav',
+      'Scared Ghosts.wav','Jump.wav','Intro.wav','Count.wav','ClearMaze.wav',
+      'RoundTimeOver.wav','Extra Life.wav','GhostAwaken.wav','Ghost Ambience.wav',
+      'CutsceneIntermission.wav'
+    ]);
     const loadTaFile = f => {
       const stem = soundToken(f.name.replace(/\.(mp3|wav|ogg|m4a)$/i, ''));
       if (stem.includes('rainbow')) { window.TA_SND.music.src = URL.createObjectURL(f); return true; }
@@ -6630,7 +6636,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
         // filenames are overrides; absent replacements naturally use the VS file.
         if (/(?:^|[\\/])MemeSounds(?:[\\/]|$)/i.test(rel)) { memeFiles.push(file); continue; }
         // Time Attack and its music remain isolated from the VS sound bank.
-        if (/time.?attack/i.test(rel) || /rainbow|new.?maze.?wave/i.test(file.name)) { if (loadTaFile(file)) count++; continue; }
+        if (/time.?attack/i.test(rel) || TA_FILENAMES.has(file.name) || /rainbow|new.?maze.?wave/i.test(file.name)) { if (loadTaFile(file)) count++; continue; }
         if (/gamecube.*intro.*\.(mp4|webm)$/i.test(file.name)) { document.getElementById('bootVid')?.setAttribute('src', URL.createObjectURL(file)); count++; continue; }
         if (!/\.(mp3|wav|ogg|m4a)$/i.test(file.name)) continue;
         const url = URL.createObjectURL(file);
