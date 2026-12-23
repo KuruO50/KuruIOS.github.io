@@ -3827,6 +3827,10 @@ window.GAMES = [
       const stage = $('arc-stage'), canvas = $('arc-canvas'), nameEl = $('arc-name'), descEl = $('arc-desc');
       const arc = $('arc'), veil = $('arc-veil'), player = $('arc-player'), frame = $('arc-frame');
       const imp = $('arc-import'), impSlot = $('imp-slot'), impFill = $('imp-fill');
+      function clearFrame() {
+        frame.removeAttribute('src');
+        frame.removeAttribute('srcdoc');
+      }
       let idx = 0, busy = false, lastAct = Date.now();
       let renderer, scene, camera, carts = [], flyer = null, flyFrom = null, flyDone = false;
       const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
