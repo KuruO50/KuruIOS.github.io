@@ -3790,7 +3790,20 @@ window.GAMES = [
           if (!back) {
             if (cover?.complete && cover.naturalWidth) {
               const size = 104;
+              const glow = document.createElement('canvas');
+              glow.width = glow.height = size + 24;
+              const gx = glow.getContext('2d');
+              gx.imageSmoothingEnabled = false;
+              gx.filter = 'blur(6px) brightness(1.7) saturate(72%)';
+              gx.drawImage(cover, 12, 12, size, size);
+              x.globalCompositeOperation = 'screen';
+              x.globalAlpha = 0.32;
+              x.drawImage(glow, 8 - 12, 8 - 12);
+              x.globalAlpha = 1;
+              x.globalCompositeOperation = 'source-over';
+              x.filter = 'saturate(72%)';
               x.drawImage(cover, 8, 8, size, size);
+              x.filter = 'none';
               x.fillStyle = '#000'; x.fillRect(8, 118, 104, 22);
               x.fillStyle = '#fff'; x.font = 'bold 12px Courier New'; x.textAlign = 'center';
               x.fillText(g.title.toUpperCase().slice(0, 15), 60, 133);
