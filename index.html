@@ -3716,7 +3716,7 @@ window.GAMES = [
     title: "Pac Man Vs.",
     desc: "Play Against, Or Flee Against",
     path: "games/pac-man-vs/index.html",
-    cover: "Art/pac-man-vs-cover.png",
+    cover: "art/pac-man-vs-cover.png",
     // Shown on the card. Use an SVG string, or a picture like "games/your-game/thumb.png"
     symbol: '<svg class="ico" viewBox="0 0 120 120"><defs><mask id="pm-mask"><rect width="120" height="120" fill="#fff"/><path class="mouth" d="M60 60 L124 14 L124 106 Z" fill="#000"/></mask></defs><circle cx="60" cy="60" r="46" fill="#fff" mask="url(#pm-mask)"/></svg>',
   }
@@ -3738,7 +3738,7 @@ window.GAMES = [
 
       /* ---- Old-computer menu sounds (filtered) ---- */
       let sfxCtx = null, sfxIn = null;
-      const sfxFiles = { select: 'Sounds/NextPreviousSelect.mp3', pick: 'Sounds/SelectGame.mp3', boot: 'Sounds/LoadingComputer.mp3' };
+      const sfxFiles = { select: 'sounds/NextPreviousSelect.mp3', pick: 'sounds/SelectGame.mp3', boot: 'sounds/LoadingComputer.mp3' };
       const sfxPlaying = new Set();
       function sfxInit() {
         if (sfxCtx) return;
@@ -3823,8 +3823,8 @@ window.GAMES = [
       let bunnyReady = false;
       const spineCanvases = [];
       bunnyImg.onload = () => { bunnyReady = true; spineCanvases.forEach(f => f()); };
-      bunnyImg.onerror = () => console.warn('Logo not found: Art/bunny.png');
-      bunnyImg.src = 'Art/bunny.png';
+      bunnyImg.onerror = () => console.warn('Logo not found: art/bunny.png');
+      bunnyImg.src = 'art/bunny.png';
 
       function spineTexture() {
         const c = document.createElement('canvas'); c.width = 128; c.height = 512;
