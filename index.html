@@ -1290,38 +1290,57 @@
       font-size: 12px;
     }
   
-    /* ===== Game selection (replaces the desktop after boot) ===== */
-    #arc { position: fixed; inset: 0; display: none; flex-direction: column; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; z-index: 5; overflow: hidden; }
+    /* ===== GAME SELECTION: real 3D cartridges in a viewport (PS1 style) ===== */
+    #arc { position: fixed; inset: 0; display: none; flex-direction: column; color: #fff; font-family: Arial, Helvetica, sans-serif; z-index: 5; overflow: hidden; background: #0c0c0c; }
     #arc.on { display: flex; animation: arc-in .6s ease; }
-    @keyframes arc-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
-    .arc-top { text-align: center; font-weight: 700; letter-spacing: 6px; padding: 18px 0 6px; font-size: 18px; }
-    .arc-stage { flex: 1; position: relative; perspective: 1000px; min-height: 340px; }
-    .arc-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.2,1), opacity .35s; }
-    .arc-ring.fade { opacity: 0; }
-    .arc-card { position: absolute; left: -100px; top: -130px; width: 200px; height: 260px; background: #fff; color: #000; border: 2px solid #000; box-shadow: 4px 4px 0 #000; display: flex; flex-direction: column; cursor: none; backface-visibility: hidden; transform-origin: 50% 50%; transition: transform .6s cubic-bezier(.3,.7,.2,1), opacity .4s, box-shadow .4s; opacity: .75; }
-    .arc-card.front { opacity: 1; box-shadow: 0 0 0 3px #000, 8px 8px 0 #000; }
-    .arc-thumb { flex: 1; display: flex; align-items: center; justify-content: center; background: #eee; border-bottom: 2px solid #000; overflow: hidden; }
-    .arc-thumb img { max-width: 100%; max-height: 100%; }
-    .arc-thumb .letter { font-size: 64px; font-weight: 700; }
-    .arc-ctitle { background: #000; color: #fff; font-weight: 700; padding: 8px 10px; font-size: 15px; }
-    .arc-cdesc { padding: 8px 10px; font-size: 12px; line-height: 1.4; }
-    .arc-card.zoom { transform: scale(6) !important; opacity: 1 !important; box-shadow: none !important; transition: transform 1.1s cubic-bezier(.6,0,.9,.4) !important; z-index: 99; }
-    .arc-controls { display: flex; gap: 12px; justify-content: center; align-items: center; padding: 14px 0 4px; }
-    .arc-controls button { background: #fff; color: #000; border: 2px solid #000; padding: 8px 16px; font: bold 13px Arial, sans-serif; cursor: none; box-shadow: 3px 3px 0 #000; }
-    .arc-controls button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
-    .arc-name { text-align: center; font-weight: 700; font-size: 18px; letter-spacing: 2px; padding: 10px 0 22px; }
-    #arc-clock { position: fixed; right: 12px; bottom: 12px; background: #fff; color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 #000; font: bold 13px Arial, sans-serif; padding: 5px 10px; z-index: 20; }
+    @keyframes arc-in { from { opacity: 0; } to { opacity: 1; } }
+    .arc-top { text-align: center; padding: 16px 0 4px; }
+    .arc-top h1 { font-size: 22px; letter-spacing: 10px; font-weight: 700; }
+    .arc-top p { font-size: 10px; letter-spacing: 4px; opacity: .5; margin-top: 4px; }
+    .arc-stage { flex: 1; position: relative; margin: 6px 14px 0; min-height: 340px; cursor: pointer; touch-action: none; background: #050505; overflow: hidden; }
+    #arc-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+    .vp-frame { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 3px #000, inset 0 0 0 6px #3a3a3a;
+      background: none; }
+    .arc-controls { position: relative; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 12px 0 4px; }
+    .arc-controls button { background: #fff; color: #000; border: 2px solid #fff; padding: 8px 16px; font: bold 13px Arial, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #444; }
+    .arc-controls button:hover { background: #000; color: #fff; }
+    .arc-controls button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #444; }
+    .arc-name { text-align: center; font-weight: 700; font-size: 18px; letter-spacing: 3px; padding: 10px 0 4px; }
+    .arc-desc { text-align: center; font: 12px "Courier New", monospace; color: #bbb; min-height: 16px; }
+    .arc-hint { text-align: center; font: 10px "Courier New", monospace; letter-spacing: 2px; opacity: .45; padding: 8px 0 16px; }
+
+    #arc-clock { position: fixed; right: 14px; bottom: 14px; z-index: 20; width: 110px; text-align: center; background: #111; border: 2px solid #fff; box-shadow: 4px 4px 0 #444; padding: 8px 6px 6px; }
+    #arc-clock svg { width: 88px; height: 88px; display: block; margin: 0 auto; }
+    #arc-clock .cf-ring { fill: #000; stroke: #fff; stroke-width: 3; }
+    #arc-clock .cf-tick { stroke: #fff; stroke-width: 2; }
+    #arc-clock .cf-hour { stroke: #fff; stroke-width: 5; stroke-linecap: square; }
+    #arc-clock .cf-min { stroke: #fff; stroke-width: 3; stroke-linecap: square; }
+    #arc-clock .cf-sec { stroke: #888; stroke-width: 1.5; }
+    #arc-clock .cf-dot { fill: #fff; }
+    #clock-digital { font: bold 13px "Courier New", monospace; letter-spacing: 1px; margin-top: 6px; }
+
+    /* Loading: the console slot and the progress bar */
+    #arc-import { position: fixed; inset: 0; z-index: 65; background: #000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    #arc-import.show { display: flex; }
+    .imp-slot { width: 260px; height: 16px; background: #000; border: 3px solid #fff; }
+    .imp-slot.flash { animation: slot-flash .4s steps(2) 2; }
+    @keyframes slot-flash { 50% { background: #fff; } }
+    .imp-load { font: bold 13px "Courier New", monospace; letter-spacing: 3px; }
+    .imp-bar { width: 40%; height: 18px; border: 2px solid #fff; padding: 2px; }
+    .imp-bar > div { height: 100%; width: 0; background: #fff; }
     #arc-veil { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 60; }
     #arc-veil.show { opacity: 1; }
     #arc-player { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 70; }
     #arc-player.show { opacity: 1; pointer-events: auto; }
     #arc-player iframe { width: 100%; height: 100%; border: 0; display: block; }
-    #arc-exit { position: absolute; top: 10px; right: 10px; z-index: 2; background: #fff; color: #000; border: 2px solid #000; padding: 6px 12px; font: bold 12px Arial, sans-serif; cursor: pointer; box-shadow: 2px 2px 0 #000; }
+    #arc-exit { position: absolute; top: 10px; right: 10px; z-index: 2; background: #fff; color: #000; border: 2px solid #fff; padding: 6px 12px; font: bold 12px Arial, sans-serif; cursor: pointer; box-shadow: 2px 2px 0 #444; }
 
     /* Taskbar and Start menu are gone; only the clock stays */
     .taskbar, #start-menu, #os-desktop { display: none !important; }
-    /* The whole game selection wiggles */
-    .arc-card, .arc-ctitle, .arc-cdesc, .arc-name, .arc-top, .arc-controls button, #arc-clock, #arc-exit {
+    /* Restore the original animated Wiggle Paint treatment across the UI,
+       and apply it to the 3D cartridge viewport as well. */
+    .arc-card, .arc-ctitle, .arc-cdesc, .arc-name, .arc-top,
+    .arc-controls button, #arc-clock, #arc-exit, #arc-canvas {
       filter: url(#wiggle-filter);
     }
   </style>
@@ -3652,18 +3671,37 @@
     renderTaskbarTabs();
   </script>
 
-  <!-- ===== GAME SELECTION ===== -->
+  <!-- ===== GAME SELECTION (3D viewport) ===== -->
   <div id="arc">
-    <header class="arc-top">GAMES</header>
-    <main class="arc-stage"><div class="arc-ring" id="arc-ring"></div></main>
+    <header class="arc-top"><h1>GAMES</h1><p>SELECT A CARTRIDGE</p></header>
+    <main class="arc-stage" id="arc-stage">
+        <canvas id="arc-canvas"></canvas>
+        <div class="vp-frame"></div></main>
     <div class="arc-controls">
       <button type="button" id="arc-prev">◀</button>
       <button type="button" id="arc-play">PLAY</button>
       <button type="button" id="arc-next">▶</button>
     </div>
     <div class="arc-name" id="arc-name"></div>
+    <div class="arc-desc" id="arc-desc"></div>
+    <div class="arc-hint">◀ ▶ OR SCROLL TO CHOOSE · CLICK CART TO OPEN DOOR · ENTER TO PLAY · ESC TO EXIT</div>
   </div>
-  <div id="arc-clock">--:--</div>
+  <div id="arc-clock">
+    <svg viewBox="0 0 100 100" id="clock-face">
+      <circle class="cf-ring" cx="50" cy="50" r="46"/>
+      <g id="cf-ticks"></g>
+      <line class="cf-hour" id="h-hour" x1="50" y1="50" x2="50" y2="28"/>
+      <line class="cf-min" id="h-min" x1="50" y1="50" x2="50" y2="16"/>
+      <line class="cf-sec" id="h-sec" x1="50" y1="58" x2="50" y2="10"/>
+      <circle class="cf-dot" cx="50" cy="50" r="3"/>
+    </svg>
+    <div id="clock-digital">--:--</div>
+  </div>
+  <div id="arc-import">
+    <div class="imp-slot" id="imp-slot"></div>
+    <div class="imp-load">LOADING CARTRIDGE</div>
+    <div class="imp-bar"><div id="imp-fill"></div></div>
+  </div>
   <div id="arc-veil"></div>
   <div id="arc-player">
     <button type="button" id="arc-exit">✕ EXIT</button>
@@ -3676,35 +3714,32 @@ window.GAMES = [
   {
     id: "pac-man-vs",
     title: "Pac Man Vs.",
-    desc: "Eat every dot. Dodge the ghosts.",
+    desc: "Play Against, Or Flee Against",
     path: "games/pac-man-vs/index.html",
+    cover: "art/pac-man-vs-cover.png",
     // Shown on the card. Use an SVG string, or a picture like "games/your-game/thumb.png"
-    symbol: '<svg viewBox="0 0 60 60" width="90" height="90"><path d="M30 30 L55 17 A26 26 0 1 0 55 43 Z" fill="#000"/></svg>'
+    symbol: '<svg class="ico" viewBox="0 0 120 120"><defs><mask id="pm-mask"><rect width="120" height="120" fill="#fff"/><path class="mouth" d="M60 60 L124 14 L124 106 Z" fill="#000"/></mask></defs><circle cx="60" cy="60" r="46" fill="#fff" mask="url(#pm-mask)"/></svg>',
   }
 ];
   </script>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     (function () {
       const games = window.GAMES || [];
       const n = games.length;
-      const ring = document.getElementById('arc-ring');
-      const nameEl = document.getElementById('arc-name');
-      const veil = document.getElementById('arc-veil');
-      const player = document.getElementById('arc-player');
-      const frame = document.getElementById('arc-frame');
-      const clock = document.getElementById('arc-clock');
-      const arc = document.getElementById('arc');
+      const $ = id => document.getElementById(id);
+      const stage = $('arc-stage'), canvas = $('arc-canvas'), nameEl = $('arc-name'), descEl = $('arc-desc');
+      const arc = $('arc'), veil = $('arc-veil'), player = $('arc-player'), frame = $('arc-frame');
+      const imp = $('arc-import'), impSlot = $('imp-slot'), impFill = $('imp-fill');
+      let idx = 0, busy = false, lastAct = Date.now();
+      let renderer, scene, camera, carts = [], flyer = null, flyFrom = null, flyDone = false;
+      const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
 
-      // ===== Menu sounds: filtered to sound like an old computer =====
+      /* ---- Old-computer menu sounds (filtered) ---- */
       let sfxCtx = null, sfxIn = null;
-      const sfxFiles = {};
+      const sfxFiles = { select: 'sounds/NextPreviousSelect.mp3', pick: 'sounds/SelectGame.mp3', boot: 'sounds/LoadingComputer.mp3' };
       const sfxPlaying = new Set();
-      function crushCurve() {
-        const n = 4096, c = new Float32Array(n), steps = 10;
-        for (let i = 0; i < n; i++) { const x = i * 2 / n - 1; c[i] = Math.round(x * steps) / steps; }
-        return c;
-      }
       function sfxInit() {
         if (sfxCtx) return;
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -3712,99 +3747,462 @@ window.GAMES = [
         sfxCtx = new AC();
         const low = sfxCtx.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 2400; low.Q.value = 0.7;
         const high = sfxCtx.createBiquadFilter(); high.type = 'highpass'; high.frequency.value = 300;
-        const crush = sfxCtx.createWaveShaper(); crush.curve = crushCurve(); crush.oversample = 'none';
+        const crush = sfxCtx.createWaveShaper();
+        const c = new Float32Array(4096); for (let i = 0; i < 4096; i++) { const x = i * 2 / 4096 - 1; c[i] = Math.round(x * 10) / 10; }
+        crush.curve = c; crush.oversample = 'none';
         const out = sfxCtx.createGain(); out.gain.value = 0.8;
         low.connect(high); high.connect(crush); crush.connect(out); out.connect(sfxCtx.destination);
         sfxIn = low;
       }
       window.playMenuSfx = function (key) {
         try {
-          if (!sfxFiles[key]) return;
-          sfxInit();
-          if (!sfxCtx) return;
+          sfxInit(); if (!sfxCtx) return;
           if (sfxCtx.state === 'suspended') sfxCtx.resume();
           const a = new Audio(sfxFiles[key]);
-          const src = sfxCtx.createMediaElementSource(a);
-          src.connect(sfxIn);
-          sfxPlaying.add(a);
-          a.onended = () => sfxPlaying.delete(a);
+          sfxCtx.createMediaElementSource(a).connect(sfxIn);
+          sfxPlaying.add(a); a.onended = () => sfxPlaying.delete(a);
           a.play().catch(() => {});
         } catch (_) {}
       };
-      function stopMenuSfx() {
-        sfxPlaying.forEach(a => { try { a.pause(); } catch (_) {} });
-        sfxPlaying.clear();
-      }
-      const R = n <= 1 ? 0 : Math.max(280, 240 / (2 * Math.tan(Math.PI / n)));
-      const STEP = n ? 360 / n : 0;
-      let idx = 0, busy = false;
+      function stopMenuSfx() { sfxPlaying.forEach(a => { try { a.pause(); } catch (_) {} }); sfxPlaying.clear(); }
 
-      function symbolHTML(g) {
-        if (!g.symbol) return '<span class="letter">' + g.title.charAt(0) + '</span>';
-        if (g.symbol.trim().charAt(0) === '<') return g.symbol;
-        return '<img src="' + g.symbol + '" alt="">';
+      /* ---- Play counter (saved in this browser) ---- */
+      function plays(id) { return +(localStorage.getItem('arc-plays-' + id) || 0); }
+      function bumpPlays(id) { try { localStorage.setItem('arc-plays-' + id, plays(id) + 1); } catch (_) {} }
+
+      /* ---- Cartridge labels, drawn as pixel art textures ---- */
+      function wrap(x, text, cx, y, max) {
+        const words = String(text).split(' '); let line = '', lines = [];
+        words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > max) { lines.push(line); line = w; } else line = t; });
+        if (line) lines.push(line);
+        lines.slice(0, 3).forEach((l, k) => x.fillText(l, cx, y + k * 18));
       }
-      function build() {
-        if (!n) { nameEl.textContent = 'NO GAMES YET'; return; }
-        ring.innerHTML = games.map((g, i) =>
-          '<div class="arc-card" data-i="' + i + '">' +
-            '<div class="arc-thumb">' + symbolHTML(g) + '</div>' +
-            '<div class="arc-ctitle">' + g.title + '</div>' +
-            '<div class="arc-cdesc">' + (g.desc || '') + '</div>' +
-          '</div>').join('');
-        ring.querySelectorAll('.arc-card').forEach(card => card.addEventListener('click', () => {
-          const i = +card.dataset.i;
-          if (i === idx) launch(); else select(i);
-        }));
-        update();
+      function labelTexture(g, back) {
+        const c = document.createElement('canvas'); c.width = 120; c.height = 150;
+        const x = c.getContext('2d');
+        x.fillStyle = back ? '#d8d8d8' : '#f2f2f2'; x.fillRect(0, 0, 120, 150);
+        x.fillStyle = '#000';
+        if (!back) {
+          x.fillStyle = '#111'; x.fillRect(8, 8, 112, 74);
+          x.fillStyle = '#fff';
+          if (g.id === 'pac-man-vs') {
+            x.beginPath(); x.arc(64, 46, 26, 0, Math.PI * 2); x.fill();
+            x.fillStyle = '#111'; x.beginPath(); x.moveTo(64, 46); x.lineTo(104, 30); x.lineTo(104, 62); x.fill();
+            x.fillStyle = '#fff'; [24, 36, 48].forEach(px => { x.fillRect(px, 74, 2, 2); });
+          } else {
+            x.font = 'bold 48px Courier New'; x.textAlign = 'center'; x.fillText(g.title.charAt(0), 64, 60);
+          }
+          x.fillStyle = '#000'; x.fillRect(8, 88, 112, 22);
+          x.fillStyle = '#fff'; x.font = 'bold 12px Courier New'; x.textAlign = 'center';
+          x.fillText(g.title.toUpperCase().slice(0, 15), 64, 103);
+          x.fillStyle = '#000'; x.font = '10px Courier New';
+          wrap(x, g.desc || '', 60, 124, 106);
+        } else {
+          x.fillStyle = '#000'; x.font = 'bold 12px Courier New'; x.textAlign = 'left';
+          x.fillText(g.title.toUpperCase().slice(0, 14), 10, 22);
+          x.font = '9px Courier New';
+          wrap(x, g.desc || '', 10, 40, 108);
+          x.fillText('PLAYS ' + plays(g.id), 10, 110);
+          x.fillText('ESC TO EXIT', 10, 130);
+        }
+        const t = new THREE.CanvasTexture(c);
+        t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+        return t;
       }
-      function update() {
-        ring.style.transform = 'rotateY(' + (-idx * STEP) + 'deg)';
-        ring.querySelectorAll('.arc-card').forEach((card, i) => {
-          card.style.transform = 'rotateY(' + (i * STEP) + 'deg) translateZ(' + R + 'px)';
-          card.classList.toggle('front', i === idx);
-        });
+
+      /* ---- A 3D cartridge: a hollow shell with a front door on a real hinge ---- */
+      const CART_W = 1.88, CART_H = 2.28;   // outer size
+      const FRONT_Z = 0.12, BACK_Z = -0.2;  // front rim plane and back of the shell
+      const DOOR_OPEN = Math.PI * 0.98;     // the door lies flat out to the left, never through the shell
+      const CART_YAW = 0.28;                // fixed three-quarter view so the spine and depth read
+      const SPACING = 3.1;                  // gap between cartridges in the row
+      const DISC_REST = { x: -0.2, y: 0, z: -0.045 };
+
+      // The bunny logo (pixel art) and the spine, redrawn whenever the logo has loaded
+      const bunnyImg = new Image();
+      let bunnyReady = false;
+      const spineCanvases = [];
+      bunnyImg.onload = () => { bunnyReady = true; spineCanvases.forEach(f => f()); };
+      bunnyImg.onerror = () => console.warn('Logo not found: art/bunny.png');
+      bunnyImg.src = 'art/bunny.png';
+
+      function spineTexture() {
+        const c = document.createElement('canvas'); c.width = 128; c.height = 512;
+        const x = c.getContext('2d');
+        const t = new THREE.CanvasTexture(c);
+        t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+        const draw = () => {
+          x.imageSmoothingEnabled = false;
+          x.fillStyle = '#000'; x.fillRect(0, 0, 128, 512);
+          // Thin white rules down the spine
+          x.fillStyle = '#fff';
+          for (let y = 60; y < 512; y += 40) x.fillRect(0, y, 128, 2);
+          // Logo badge at the top: the bunny
+          x.fillStyle = '#fff'; x.fillRect(12, 12, 104, 92);
+          if (bunnyReady) x.drawImage(bunnyImg, 30, 22, 68, 68);
+          // Vertical wordmark
+          x.fillStyle = '#fff'; x.font = 'bold 54px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.save(); x.translate(64, 290); x.rotate(-Math.PI / 2); x.fillText('KURU.IOS', 0, 0); x.restore();
+          // Bottom tag
+          x.fillStyle = '#fff'; x.fillRect(20, 440, 88, 44);
+          x.fillStyle = '#000'; x.font = 'bold 12px Arial'; x.fillText('PLAY', 64, 456);
+          x.font = '7px Arial'; x.fillText('NO. 01', 64, 472);
+          t.needsUpdate = true;
+        };
+        draw();
+        spineCanvases.push(draw);
+        return t;
+      }
+
+      // The disc face: a rainbow CD with the title
+      function discTexture(g) {
+        const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+        const x = c.getContext('2d');
+        const grd = x.createRadialGradient(64, 64, 10, 64, 64, 64);
+        grd.addColorStop(0, '#bfe3ff'); grd.addColorStop(0.5, '#ffd6f0'); grd.addColorStop(1, '#c8ffe0');
+        x.fillStyle = grd; x.fillRect(0, 0, 128, 128);
+        x.fillStyle = '#0a0a0a'; x.beginPath(); x.arc(64, 64, 12, 0, Math.PI * 2); x.fill();
+        x.fillStyle = '#000'; x.font = 'bold 9px Courier New'; x.textAlign = 'center';
+        x.fillText(g.title.toUpperCase().slice(0, 12), 64, 92);
+        const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+        return t;
+      }
+
+
+      function makeCart(g) {
+        const root = new THREE.Group();
+        root.rotation.y = CART_YAW;
+        const pivot = new THREE.Group();
+        root.add(pivot);
+
+        const shell = new THREE.MeshLambertMaterial({ color: 0x2c2f37, flatShading: true });
+        const rim = new THREE.MeshLambertMaterial({ color: 0x555a65, flatShading: true });
+        const inner = new THREE.MeshLambertMaterial({ color: 0x4b505c, flatShading: true });
+        const trayMat = new THREE.MeshLambertMaterial({ color: 0x15171c, flatShading: true });
+        const metalMat = new THREE.MeshLambertMaterial({ color: 0xb8bcc4, flatShading: true });
+
+        const wallD = FRONT_Z - (BACK_Z + 0.05);      // depth of the cavity
+        const wallZ = (BACK_Z + 0.05 + FRONT_Z) / 2;
+
+        // Back plate: its front face is the floor of the cavity
+        const back = new THREE.Mesh(new THREE.BoxGeometry(CART_W, CART_H, 0.05),
+          [shell, shell, shell, shell, inner, shell]);
+        back.position.set(0, 0, BACK_Z + 0.025);
+        pivot.add(back);
+
+        // Four walls make an open box with real thickness, so the inner faces show when the door is open
+        const spineMat = new THREE.MeshBasicMaterial({ map: spineTexture() });
+        const left = new THREE.Mesh(new THREE.BoxGeometry(0.12, CART_H, wallD),
+          [inner, spineMat, shell, shell, rim, shell]);
+        left.position.set(-CART_W / 2 + 0.06, 0, wallZ);
+        const right = new THREE.Mesh(new THREE.BoxGeometry(0.12, CART_H, wallD),
+          [shell, inner, shell, shell, rim, shell]);
+        right.position.set(CART_W / 2 - 0.06, 0, wallZ);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(CART_W - 0.24, 0.12, wallD),
+          [shell, shell, shell, inner, rim, shell]);
+        top.position.set(0, CART_H / 2 - 0.06, wallZ);
+        const bottom = new THREE.Mesh(new THREE.BoxGeometry(CART_W - 0.24, 0.12, wallD),
+          [shell, shell, inner, shell, rim, shell]);
+        bottom.position.set(0, -CART_H / 2 + 0.06, wallZ);
+        pivot.add(left, right, top, bottom);
+
+        // Interior: a plain recessed tray for the disc
+        const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.64, 0.02, 40), trayMat);
+        tray.rotation.x = Math.PI / 2;
+        tray.position.set(DISC_REST.x, 0, BACK_Z + 0.06);
+        pivot.add(tray);
+
+        // The disc sits in the cavity on a hub
+        const holder = new THREE.Group();
+        holder.position.set(DISC_REST.x, DISC_REST.y, DISC_REST.z);
+        holder.rotation.x = Math.PI / 2;
+        const discTex = discTexture(g);
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.035, 40), [
+          new THREE.MeshLambertMaterial({ color: 0xcfcfcf, flatShading: true }),
+          new THREE.MeshBasicMaterial({ map: discTex }),
+          new THREE.MeshBasicMaterial({ map: discTex })
+        ]);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 24), metalMat);
+        hub.position.set(0, -0.03, 0);   // behind the disc: it holds the disc from the back
+        holder.add(disc, hub);
+        pivot.add(holder);
+
+        // Door: hinged on the left edge of the front rim. Its back face sits exactly on the rim,
+        // so it closes flush and swings out in front of the shell, never into it.
+        const hinge = new THREE.Group();
+        hinge.position.set(-CART_W / 2, 0, FRONT_Z);
+        const door = new THREE.Mesh(new THREE.BoxGeometry(CART_W, CART_H, 0.06), [
+          shell, shell, shell, shell,
+          new THREE.MeshBasicMaterial({ map: labelTexture(g, false) }),   // outside: cover art
+          new THREE.MeshBasicMaterial({ map: labelTexture(g, true) })     // inside: back label
+        ]);
+        door.position.set(CART_W / 2, 0, 0.03);
+        hinge.add(door);
+        pivot.add(hinge);
+
+        root.userData = { pivot, lid: hinge, holder, disc, flipTarget: 0, phase: null, t: 0, dur: 1, vx: 0, vz: 0, vlid: 0, pop: 0 };
+        return root;
+      }
+
+      function buildScene() {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+        renderer.setClearColor(0x000000, 0);               // transparent canvas
+        renderer.setPixelRatio(0.5);                       // chunky, low-res PS1 look
+        scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x050505, 9, 20);
+        camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0.7, 6.4);                  // fixed: the viewer cannot rotate the carts
+        camera.lookAt(0, -0.2, 0);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(2, 4, 6); scene.add(sun);
+        const grid = new THREE.GridHelper(40, 20, 0x262626, 0x161616); grid.position.y = -1.7; scene.add(grid);
+        carts = games.map(g => { const c = makeCart(g); scene.add(c); return c; });
+        resize();
+        window.addEventListener('resize', resize);
+      }
+
+      function resize() {
+        if (!renderer) return;
+        const w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+      }
+
+      function setDesc() {
+        if (!n) return;
         nameEl.textContent = games[idx].title.toUpperCase();
+        descEl.textContent = games[idx].desc || '';
       }
-      function select(i) { if (!busy) { idx = (i + n) % n; update(); window.playMenuSfx('select'); } }
+
+      function select(i) {
+        if (busy || !n) return;
+        touch();
+        idx = ((i % n) + n) % n;
+        carts[idx].userData.pop = 1;
+        setDesc();
+        window.playMenuSfx('select');
+      }
       function step(dir) { if (n > 1) select(idx + dir); }
 
+      function flip() {
+        const c = carts[idx]; if (!c || busy) return;
+        c.userData.flipTarget = c.userData.flipTarget ? 0 : -DOOR_OPEN;
+        window.playMenuSfx('select');
+      }
+
+      function touch() { lastAct = Date.now(); }
+
+      /* ---- Play: the door opens, the disc is pulled out and pushed into the console ---- */
       function launch() {
         if (!n || busy) return;
-        busy = true;
+        busy = true; touch();
         window.playMenuSfx('pick');
-        const card = ring.querySelector('.arc-card.front');
-        if (card) card.classList.add('zoom');
-        ring.classList.add('fade');
-        setTimeout(() => veil.classList.add('show'), 900);
-        setTimeout(() => { stopMenuSfx(); frame.src = games[idx].path; player.classList.add('show'); }, 1250);
+        bumpPlays(games[idx].id);
+        const u = carts[idx].userData;
+        u.from = u.lid.rotation.y;
+        u.flipTarget = -DOOR_OPEN;          // keep it open for the whole game
+        u.phase = 'open'; u.t = 0;
+        u.dur = Math.abs(u.from + DOOR_OPEN) < 0.05 ? 0.001 : 0.9;   // already open: no second opening
       }
+
+      function finishFly() {
+        flyDone = true;
+        impSlot.classList.add('flash');
+        imp.classList.add('show');
+        setTimeout(() => {
+          let p = 0;
+          const t = setInterval(() => {
+            p = Math.min(100, p + 4 + Math.random() * 6);
+            impFill.style.width = p + '%';
+            if (p >= 100) {
+              clearInterval(t);
+              setTimeout(() => {
+                stopMenuSfx();
+                imp.classList.remove('show');
+                frame.src = games[idx].path;
+                player.classList.add('show');
+              }, 400);
+            }
+          }, 90);
+        }, 500);
+      }
+
+
       function closeGame() {
         player.classList.remove('show');
-        veil.classList.remove('show');
         frame.src = 'about:blank';
-        ring.classList.remove('fade');
-        ring.querySelectorAll('.arc-card.zoom').forEach(c => c.classList.remove('zoom'));
-        busy = false;
-        update();
+        imp.classList.remove('show'); impSlot.classList.remove('flash'); impFill.style.width = '0%';
+        const u = carts[idx].userData;
+        if (u.holder.parent !== u.pivot) {
+          scene.remove(u.holder);
+          u.pivot.add(u.holder);
+        }
+        u.holder.position.set(DISC_REST.x, DISC_REST.y, DISC_REST.z);
+        u.holder.rotation.set(Math.PI / 2, 0, 0);
+        u.holder.scale.set(1, 1, 1);
+        u.lid.rotation.y = 0; u.flipTarget = 0;
+        u.phase = null; u.t = 0;
+        flyer = null;
+        busy = false; touch();
       }
 
-      document.getElementById('arc-prev').addEventListener('click', () => step(-1));
-      document.getElementById('arc-next').addEventListener('click', () => step(1));
-      document.getElementById('arc-play').addEventListener('click', launch);
-      document.getElementById('arc-exit').addEventListener('click', closeGame);
+      /* ---- Click, scroll, keys. No dragging or spinning: the cart stays facing you. ---- */
+      function pick(e) {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+        ray.setFromCamera(mouse, camera);
+        const hits = ray.intersectObjects(carts, true);
+        if (!hits.length) return -1;
+        let o = hits[0].object;
+        while (o && carts.indexOf(o) === -1) o = o.parent;
+        return o ? carts.indexOf(o) : -1;
+      }
+      let press = null;
+      stage.addEventListener('pointerdown', e => {
+        if (busy) return;
+        press = { x: e.clientX, y: e.clientY }; touch();
+      });
+      stage.addEventListener('pointerup', e => {
+        if (!press) return;
+        const p = press; press = null;
+        if (busy) return;
+        if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6) return;
+        const hit = pick(e);
+        if (hit === idx) flip();                 // click the selected cart: open or close its door
+        else if (hit >= 0) select(hit);          // click another cart: bring it forward
+      });
+      stage.addEventListener('wheel', e => {
+        if (busy) return;
+        e.preventDefault();
+        if (Math.abs(e.deltaY) > 10) step(e.deltaY > 0 ? 1 : -1);
+      }, { passive: false });
+
+      $('arc-prev').addEventListener('click', () => step(-1));
+      $('arc-next').addEventListener('click', () => step(1));
+      $('arc-play').addEventListener('click', launch);
+      $('arc-exit').addEventListener('click', closeGame);
       document.addEventListener('keydown', e => {
-        if (!arc.classList.contains('on') || player.classList.contains('show') || busy) return;
+        if (!arc.classList.contains('on')) return;
+        if (player.classList.contains('show')) { if (e.key === 'Escape') closeGame(); return; }
+        if (busy) return;
         if (e.key === 'ArrowLeft') step(-1);
         if (e.key === 'ArrowRight') step(1);
-        if (e.key === 'Enter') launch();
+        if (e.key === 'ArrowUp' || e.key === 'f') flip();
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launch(); }
       });
 
-      function tick() { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
-      tick(); setInterval(tick, 15000);
+      /* ---- Render loop: springs give the carts weight, with a small settle and overshoot ---- */
+      const ease = {
+        outBack: t => { const c = 1.6, u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; },
+        inOut: t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+        inCubic: t => t * t * t,
+        outCubic: t => 1 - Math.pow(1 - t, 3)
+      };
+      // One step of a damped spring: returns the new [position, velocity]
+      const spring = (x, v, goal, k, c, dt) => { v += (k * (goal - x) - c * v) * dt; x += v * dt; return [x, v]; };
+      let lastFrame = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.033, (now - lastFrame) / 1000); lastFrame = now;
+        if (!renderer || !arc.classList.contains('on')) return;
 
-      // Called by the Simple OS boot when loading finishes
-      window.showArcade = function () { arc.classList.add('on'); build(); };
+        carts.forEach((c, i) => {
+          const u = c.userData;
+          let d = (((i - idx) % n) + n) % n;
+          if (d > n / 2) d -= n;
+          const sel = d === 0;
+          c.visible = Math.abs(d) <= 2;
+
+          // Slide along the row with a springy settle
+          [c.position.x, u.vx] = spring(c.position.x, u.vx, d * SPACING, 90, 14, dt);
+          // The selected cart comes forward; the others recede
+          [c.position.z, u.vz] = spring(c.position.z, u.vz, sel ? 0.25 : -0.25, 120, 16, dt);
+          // The selected cart floats gently; the others settle to rest
+          u.floatW = (u.floatW || 0) + ((sel && !busy ? 1 : 0) - (u.floatW || 0)) * (1 - Math.exp(-dt * 5));
+          c.position.y = Math.sin(now / 1100) * 0.035 * u.floatW;
+          // A quick pulse when a cart is picked, and neighbours sit a little smaller
+          u.pop = Math.max(0, u.pop - dt * 3);
+          const s = (sel ? 1 : 0.86) + 0.06 * u.pop;
+          c.scale.setScalar(c.scale.x + (s - c.scale.x) * (1 - Math.exp(-dt * 12)));
+
+          // Door: springs open or shut with a little overshoot, unless the launch is driving it
+          if (!u.phase) {
+            let [a, v] = spring(u.lid.rotation.y, u.vlid, u.flipTarget, 170, 19, dt);
+            if (a > 0) { a = 0; v = 0; }          // the door never bounces back into the shell
+            u.lid.rotation.y = a; u.vlid = v;
+          }
+        });
+
+        // The play sequence: the cart shakes, the door pops open, the disc slides out and into the console
+        const cart = carts[idx];
+        const u = cart && cart.userData;
+        if (busy && u && u.phase) {
+          u.t = Math.min(1, u.t + dt / u.dur);
+          if (u.phase === 'open') {
+            cart.rotation.z = Math.sin(u.t * 46) * 0.035 * (1 - u.t);   // a small shake before the pop
+            u.lid.rotation.y = u.from + (-DOOR_OPEN - u.from) * ease.outBack(u.t);
+            if (u.t >= 1) {
+              cart.rotation.z = 0;
+              u.phase = 'pull'; u.t = 0; u.dur = 0.55;
+            }
+          } else if (u.phase === 'pull') {
+            const e = ease.inOut(u.t);
+            u.holder.position.set(DISC_REST.x, DISC_REST.y, DISC_REST.z + 1.5 * e);
+            if (u.t >= 1) {
+              u.phase = 'fly'; u.t = 0; u.dur = 1.1;
+              scene.attach(u.holder);                       // keeps the disc exactly where it is
+              flyFrom = u.holder.getWorldPosition(new THREE.Vector3()); flyer = u.holder;
+            }
+          } else if (u.phase === 'fly') {
+            // A curved path into the console slot, shrinking and spinning as it goes
+            const e = ease.inCubic(u.t);
+            const to = new THREE.Vector3(0, -2.4, 2.2);
+            const ctrl = flyFrom.clone().add(to).multiplyScalar(0.5); ctrl.y += 1.8;
+            const k = 1 - e;
+            u.holder.position.set(
+              k * k * flyFrom.x + 2 * k * e * ctrl.x + e * e * to.x,
+              k * k * flyFrom.y + 2 * k * e * ctrl.y + e * e * to.y,
+              k * k * flyFrom.z + 2 * k * e * ctrl.z + e * e * to.z
+            );
+            u.holder.scale.setScalar(1 - e * 0.75);
+            if (u.t >= 1) { u.phase = null; finishFly(); }
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      /* ---- Analog clock with the digital time under it ---- */
+      const ticks = $('cf-ticks');
+      for (let k = 0; k < 12; k++) {
+        const a = k * Math.PI / 6;
+        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        const r1 = k % 3 === 0 ? 34 : 39, r2 = 44;
+        l.setAttribute('class', 'cf-tick');
+        l.setAttribute('x1', 50 + r1 * Math.sin(a)); l.setAttribute('y1', 50 - r1 * Math.cos(a));
+        l.setAttribute('x2', 50 + r2 * Math.sin(a)); l.setAttribute('y2', 50 - r2 * Math.cos(a));
+        ticks.appendChild(l);
+      }
+      const hH = $('h-hour'), hM = $('h-min'), hS = $('h-sec'), digital = $('clock-digital');
+      function hand(el, deg) { el.setAttribute('transform', 'rotate(' + deg + ' 50 50)'); }
+      function clockFrame() {
+        const d = new Date();
+        const ms = d.getMilliseconds(), sec = d.getSeconds() + ms / 1000, min = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + min / 60;
+        hand(hH, hr * 30); hand(hM, min * 6); hand(hS, sec * 6);
+        const txt = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + (d.getHours() >= 12 ? 'PM' : 'AM');
+        if (digital.textContent !== txt) digital.textContent = txt;
+        requestAnimationFrame(clockFrame);
+      }
+      clockFrame();
+
+      window.showArcade = function () {
+        arc.classList.add('on');
+        if (!renderer) buildScene();
+        resize();
+        setDesc();
+        requestAnimationFrame(animate);
+      };
     })();
   </script>
 </body>
