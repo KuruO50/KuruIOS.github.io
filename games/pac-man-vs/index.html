@@ -1156,18 +1156,17 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
     intro: 'VsMode/intro.mp3',
     pacmanDies: 'VsMode/pacmanDies.wav',
     eatFruit: 'VsMode/eatFruit.wav',
-    ghostAmbience: 'TimeAttack/Ghost Ambience.wav',
     ghostIdleEyes: 'VsMode/ghostIdleEyes.wav',
     ghostEat: 'VsMode/ghostEat.wav',
     ghostScaredIdle: 'VsMode/ghostScaredIdle.wav',
     eatPellet: 'VsMode/eatPellet.wav',
-    jump: 'TimeAttack/Jump.wav',
     pacmanDiesEnd: 'VsMode/pacmanDiesEnd.wav',
     confirm: 'VsMode/confirm.wav',
     pick: 'VsMode/pick.wav',
   });
   // Optional, filename-matched local replacements from VsMode/MemeSounds.
   const GAME_MEME_AUDIO_ASSETS = Object.create(null);
+  let pendingMemeFiles = [];
   const sfx = {
     ctx: null,
     masterVolume: 0.85,
@@ -6623,12 +6622,13 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
       return true;
     };
     const apply = files => {
-      let count = 0, memeCount = 0;
+      let count = 0;
+      const memeFiles = [];
       for (const file of files) {
         const rel = file.webkitRelativePath || '';
         // The MemeSounds directory lives inside the normal VS folder. Only matching
         // filenames are overrides; absent replacements naturally use the VS file.
-        if (/(?:^|[\\/])MemeSounds(?:[\\/]|$)/i.test(rel)) { if (loadMemeFile(file)) memeCount++; continue; }
+        if (/(?:^|[\\/])MemeSounds(?:[\\/]|$)/i.test(rel)) { memeFiles.push(file); continue; }
         // Time Attack and its music remain isolated from the VS sound bank.
         if (/time.?attack/i.test(rel) || /rainbow|new.?maze.?wave/i.test(file.name)) { if (loadTaFile(file)) count++; continue; }
         if (/gamecube.*intro.*\.(mp4|webm)$/i.test(file.name)) { document.getElementById('bootVid')?.setAttribute('src', URL.createObjectURL(file)); count++; continue; }
@@ -6651,11 +6651,11 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
         else GAME_AUDIO_ASSETS[name] = url;
         count++;
       }
-      window.VS_MEME_COUNT = memeCount;
-      if (!count && !memeCount) return 0;
+      pendingMemeFiles = memeFiles;
+      if (!count && !memeFiles.length) return 0;
       sfx.stopMusic(); sfx.stopGhostAmbience();
       sfx.oneShots = {}; sfx.ambience = {};
-      if (typeof window.VS_SET_BS_MODE === 'function') window.VS_SET_BS_MODE(!!window.VS_BS_MODE);
+      const memeCount = window.VS_SET_BS_MODE?.(!!window.VS_BS_MODE) || 0;
       game.refreshSound();
       $('btnSound').textContent = `VS SOUND BANK • ${count} FILES • ${memeCount} MEMES`;
       const status=document.getElementById('bsStateNote'); if(status)status.textContent=memeCount?`Meme replacements found: ${memeCount}`:'No matching MemeSounds files found; normal VS sounds remain active.';
@@ -6667,12 +6667,33 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
       const pauseAll = list => list.forEach(a => { try { a?.pause?.(); if (a) a.currentTime=0; } catch(_){} });
       pauseAll([...Object.values(sfx.oneShots||{}),...Object.values(sfx.ambience||{}),sfx.music,sfx.introAudio,sfx.roundClearInstance]);
       sfx.stopMusic(); sfx.stopGhostAmbience(); sfx.oneShots={}; sfx.ambience={};
-      const setSource=(audio,meme)=>{if(!audio)return;const src=(window.VS_BS_MODE&&meme)||audio.__pacvsNormalSrc||audio.src;if(src&&audio.src!==src){try{audio.pause();audio.src=src;audio.load();}catch(_){}}};
+      Object.keys(GAME_MEME_AUDIO_ASSETS).forEach(key => delete GAME_MEME_AUDIO_ASSETS[key]);
+      Object.keys(sfx.memeMusicTracks).forEach(key => { sfx.memeMusicTracks[key] = ''; });
+      sfx.memeRoundClearAudio = '';
+      Object.keys(VS_MEME_EXTRA_AUDIO.CUT_SND).forEach(key => { VS_MEME_EXTRA_AUDIO.CUT_SND[key] = ''; });
+      Object.keys(VS_MEME_EXTRA_AUDIO.STAR_SND).forEach(key => { VS_MEME_EXTRA_AUDIO.STAR_SND[key] = ''; });
+      VS_MEME_EXTRA_AUDIO.roomMusic = '';
+      const memeCount = window.VS_BS_MODE ? pendingMemeFiles.filter(loadMemeFile).length : 0;
+      const setSource=(audio,meme)=>{
+        if(!audio)return;
+        if(window.VS_BS_MODE&&meme&&!audio.__pacvsMemeSrc&&!audio.__pacvsNormalSrc)audio.__pacvsNormalSrc=audio.src;
+        const src=(window.VS_BS_MODE&&meme)||audio.__pacvsNormalSrc||(!audio.__pacvsMemeSrc?audio.src:'');
+        if(src!==audio.src){
+          try {
+            audio.pause();
+            if(src) audio.src=src;
+            else audio.removeAttribute('src');
+            audio.load();
+          } catch(_) {}
+        }
+        audio.__pacvsMemeSrc=window.VS_BS_MODE&&meme?src:'';
+      };
       Object.entries(STAR_SND).forEach(([k,a])=>setSource(a,VS_MEME_EXTRA_AUDIO.STAR_SND[k]));
       Object.entries(CUT_SND).forEach(([k,a])=>setSource(a,VS_MEME_EXTRA_AUDIO.CUT_SND[k]));
       setSource(document.getElementById('roomMusic'),VS_MEME_EXTRA_AUDIO.roomMusic);
       if(game?.state==='PLAYING')game.refreshSound();
-      return Object.keys(GAME_MEME_AUDIO_ASSETS).length + Object.values(sfx.memeMusicTracks).filter(Boolean).length + (sfx.memeRoundClearAudio?1:0) + Object.values(VS_MEME_EXTRA_AUDIO.CUT_SND).filter(Boolean).length + Object.values(VS_MEME_EXTRA_AUDIO.STAR_SND).filter(Boolean).length + (VS_MEME_EXTRA_AUDIO.roomMusic?1:0);
+      window.VS_MEME_COUNT = memeCount;
+      return memeCount;
     };
     const store = (mode, run) => new Promise((resolve, reject) => {
       const open = indexedDB.open('vs-soundwork', 1);
