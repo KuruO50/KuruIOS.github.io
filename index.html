@@ -3780,33 +3780,51 @@ window.GAMES = [
       function labelTexture(g, back) {
         const c = document.createElement('canvas'); c.width = 120; c.height = 150;
         const x = c.getContext('2d');
-        x.fillStyle = back ? '#d8d8d8' : '#f2f2f2'; x.fillRect(0, 0, 120, 150);
-        x.fillStyle = '#000';
-        if (!back) {
-          x.fillStyle = '#111'; x.fillRect(8, 8, 112, 74);
-          x.fillStyle = '#fff';
-          if (g.id === 'pac-man-vs') {
-            x.beginPath(); x.arc(64, 46, 26, 0, Math.PI * 2); x.fill();
-            x.fillStyle = '#111'; x.beginPath(); x.moveTo(64, 46); x.lineTo(104, 30); x.lineTo(104, 62); x.fill();
-            x.fillStyle = '#fff'; [24, 36, 48].forEach(px => { x.fillRect(px, 74, 2, 2); });
-          } else {
-            x.font = 'bold 48px Courier New'; x.textAlign = 'center'; x.fillText(g.title.charAt(0), 64, 60);
-          }
-          x.fillStyle = '#000'; x.fillRect(8, 88, 112, 22);
-          x.fillStyle = '#fff'; x.font = 'bold 12px Courier New'; x.textAlign = 'center';
-          x.fillText(g.title.toUpperCase().slice(0, 15), 64, 103);
-          x.fillStyle = '#000'; x.font = '10px Courier New';
-          wrap(x, g.desc || '', 60, 124, 106);
-        } else {
-          x.fillStyle = '#000'; x.font = 'bold 12px Courier New'; x.textAlign = 'left';
-          x.fillText(g.title.toUpperCase().slice(0, 14), 10, 22);
-          x.font = '9px Courier New';
-          wrap(x, g.desc || '', 10, 40, 108);
-          x.fillText('PLAYS ' + plays(g.id), 10, 110);
-          x.fillText('ESC TO EXIT', 10, 130);
-        }
         const t = new THREE.CanvasTexture(c);
         t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+        const cover = !back && g.cover ? new Image() : null;
+        const draw = () => {
+          x.imageSmoothingEnabled = false;
+          x.fillStyle = back ? '#d8d8d8' : '#f2f2f2'; x.fillRect(0, 0, 120, 150);
+          x.fillStyle = '#000';
+          if (!back) {
+            if (cover?.complete && cover.naturalWidth) {
+              const size = 104;
+              x.drawImage(cover, 8, 8, size, size);
+              x.fillStyle = '#000'; x.fillRect(8, 118, 104, 22);
+              x.fillStyle = '#fff'; x.font = 'bold 12px Courier New'; x.textAlign = 'center';
+              x.fillText(g.title.toUpperCase().slice(0, 15), 60, 133);
+            } else {
+              x.fillStyle = '#111'; x.fillRect(8, 8, 112, 74);
+              x.fillStyle = '#fff';
+              if (g.id === 'pac-man-vs') {
+                x.beginPath(); x.arc(64, 46, 26, 0, Math.PI * 2); x.fill();
+                x.fillStyle = '#111'; x.beginPath(); x.moveTo(64, 46); x.lineTo(104, 30); x.lineTo(104, 62); x.fill();
+                x.fillStyle = '#fff'; [24, 36, 48].forEach(px => { x.fillRect(px, 74, 2, 2); });
+              } else {
+                x.font = 'bold 48px Courier New'; x.textAlign = 'center'; x.fillText(g.title.charAt(0), 64, 60);
+              }
+              x.fillStyle = '#000'; x.fillRect(8, 88, 112, 22);
+              x.fillStyle = '#fff'; x.font = 'bold 12px Courier New'; x.textAlign = 'center';
+              x.fillText(g.title.toUpperCase().slice(0, 15), 64, 103);
+              x.fillStyle = '#000'; x.font = '10px Courier New';
+              wrap(x, g.desc || '', 60, 124, 106);
+            }
+          } else {
+            x.fillStyle = '#000'; x.font = 'bold 12px Courier New'; x.textAlign = 'left';
+            x.fillText(g.title.toUpperCase().slice(0, 14), 10, 22);
+            x.font = '9px Courier New';
+            wrap(x, g.desc || '', 10, 40, 108);
+            x.fillText('PLAYS ' + plays(g.id), 10, 110);
+            x.fillText('ESC TO EXIT', 10, 130);
+          }
+          t.needsUpdate = true;
+        };
+        draw();
+        if (cover) {
+          cover.onload = draw;
+          cover.src = g.cover;
+        }
         return t;
       }
 
@@ -3839,7 +3857,7 @@ window.GAMES = [
           for (let y = 60; y < 512; y += 40) x.fillRect(0, y, 128, 2);
           // Logo badge at the top: the bunny
           x.fillStyle = '#fff'; x.fillRect(12, 12, 104, 92);
-          if (bunnyReady) x.drawImage(bunnyImg, 30, 22, 68, 68);
+          if (bunnyReady) x.drawImage(bunnyImg, Math.round((128 - bunnyImg.naturalWidth) / 2), 25, bunnyImg.naturalWidth, bunnyImg.naturalHeight);
           // Vertical wordmark
           x.fillStyle = '#fff'; x.font = 'bold 54px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
           x.save(); x.translate(64, 290); x.rotate(-Math.PI / 2); x.fillText('KURU.IOS', 0, 0); x.restore();
