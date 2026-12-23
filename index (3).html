@@ -3698,7 +3698,7 @@ window.GAMES = [
 
       // ===== Menu sounds: filtered to sound like an old computer =====
       let sfxCtx = null, sfxIn = null;
-      const sfxFiles = { select: 'sounds/NextPreviousSelect.mp3', pick: 'sounds/SelectGame.mp3', boot: 'sounds/LoadingComputer.mp3' };
+      const sfxFiles = {};
       const sfxPlaying = new Set();
       function crushCurve() {
         const n = 4096, c = new Float32Array(n), steps = 10;
@@ -3719,6 +3719,7 @@ window.GAMES = [
       }
       window.playMenuSfx = function (key) {
         try {
+          if (!sfxFiles[key]) return;
           sfxInit();
           if (!sfxCtx) return;
           if (sfxCtx.state === 'suspended') sfxCtx.resume();

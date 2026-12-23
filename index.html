@@ -1171,7 +1171,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
   const sfx = {
     ctx: null,
     masterVolume: 0.85,
-    audioAsset(name) { return (window.VS_BS_MODE && GAME_MEME_AUDIO_ASSETS[name]) || GAME_AUDIO_ASSETS[name] || ('VsMode/' + name + '.mp3'); },
+    audioAsset(name) { return null; },
     setVolume(value) {
       this.masterVolume = Math.max(0, Math.min(1, Number(value) || 0));
       if (this.music) this.music.volume = 0.72 * this.masterVolume;
@@ -6974,12 +6974,12 @@ const FRUITS=['CHERRY','STRAWBERRY','ORANGE','APPLE'],GK='RCMG',TEAL='#7ff';
 const color=i=>COL[i]||`hsl(${i*137%360} 90% 60%)`;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,eo=p=>1-Math.pow(1-clamp(p),3);
 const hash=(x,y,k)=>{const v=Math.sin(x*127.1+y*311.7+k*74.7)*43758.5453;return v-Math.floor(v);};
-const SND=window.TA_SND||(window.TA_SND={music:new Audio('TimeAttack/03__Pac_Rainbow.mp3'),wave:new Audio('TimeAttack/New_Maze_Wave.mp3')});SND.music.loop=true;
+const SND=window.TA_SND||(window.TA_SND={music:new Audio(),wave:new Audio()});SND.music.loop=true;
 // Time Attack effects come only from the TimeAttack folder, never from VS's sounds.
 const TA_NAME={waka:'EatPellet.mp3',eatGhost:'Ghost_Chomp.mp3',scared:'Scared_Ghosts.mp3',jump:'Jump.mp3',intro:'Intro.mp3',count:'Count.mp3',clear:'ClearMaze.mp3',timeUp:'RoundTimeOver.mp3',extra:'Extra_Life.mp3',awaken:'GhostAwaken.mp3',ambience:'Ghost_Ambience.mp3',cutscene:'CutsceneIntermission.mp3'};
 const taSfx={
   muted:false,amb:null,ctx:null,
-  url(n){return window.TA_SFX_ASSETS?.[n]||(TA_NAME[n]?'TimeAttack/'+TA_NAME[n]:null);},
+  url(n){return null;},
   clip(n,vol=.8){const u=this.url(n);if(!u||this.muted)return null;const a=new Audio(u);a.volume=vol;a.play().catch(()=>{});return a;},
   ensure(){},duckPacmanAmbience(){},
   syncPacmanAmbience(on){
@@ -7911,11 +7911,10 @@ window.addEventListener('click',e=>{
 #soundDialog .sound-logo{width:214px;max-width:100%;image-rendering:pixelated}
 #soundDialog .now{color:#FFF000}
 </style>
-<audio id="soundSong" loop preload="auto" src="VsMode/soundSong.mp3"></audio>
+<audio id="soundSong" loop preload="auto"></audio>
 <script>
 (()=>{
 const d=document.getElementById('soundDialog'),song=document.getElementById('soundSong'),room=document.getElementById('roomMusic'),mute=document.getElementById('btnMute');
-document.getElementById('soundLogo').src=document.querySelector('.logo img').src;
 const update=()=>{
   if(!d.hidden&&!document.hidden&&!/OFF/i.test(mute.textContent)){room.pause();if(song.paused)song.play().catch(()=>{});}
   else song.pause();
