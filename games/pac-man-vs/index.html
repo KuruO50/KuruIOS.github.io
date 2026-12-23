@@ -996,7 +996,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
         <nav class="home-menu">
           <button id="btnResumeModal" class="btn gold hidden">Resume match</button>
           <button class="btn gold" data-go="solo">Solo play<small>Hunt as a ghost, or escape three ghosts as Pac-Man</small></button>
-          <button id="btnSound" class="btn" disabled>SOUND OFF</button>
+          <button id="btnSound" class="btn">LOAD SOUNDS</button>
           <button class="btn cyan" data-go="lobby">Online lobbies<small>Two players swap roles on every catch</small></button>
           <button class="btn" data-go="help">How to play<small>Controls and ghost recruiting</small></button>
         </nav>
@@ -1130,7 +1130,17 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
     </div>
   </div>
 
-<div id="soundDialog" role="dialog" aria-labelledby="soundTitle" hidden></div>
+<div id="soundDialog" role="dialog" aria-labelledby="soundTitle" hidden>
+  <div class="manual">
+    <img class="sound-logo" alt="" id="soundLogo">
+    <p class="now">♪ Now playing: Introduction</p>
+    <h3 id="soundTitle">LOAD YOUR SOUND BANKS</h3>
+    <p>Load your VS soundwork folder once. Matching files inside its nested <b>VsMode/MemeSounds</b> folder are detected automatically for BS Mode. Missing meme files keep the normal VS sound. Time Attack stays separate.</p>
+    <p><button class="btn gold" id="soundYes">CHOOSE VS SOUNDS</button></p><p><button class="btn" id="soundFiles">Pick individual files</button> <button class="btn" id="soundNo">Help</button> <button class="btn" id="soundClose">Close</button></p>
+    <p id="soundMsg" role="status"></p>
+    <input type="file" id="soundFolder" webkitdirectory hidden><input type="file" id="soundPick" multiple accept="audio/*" hidden>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -1161,7 +1171,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
   const sfx = {
     ctx: null,
     masterVolume: 0.85,
-    audioAsset(name) { return null; },
+    audioAsset(name) { return (window.VS_BS_MODE && GAME_MEME_AUDIO_ASSETS[name]) || GAME_AUDIO_ASSETS[name] || ('VsMode/' + name + '.mp3'); },
     setVolume(value) {
       this.masterVolume = Math.max(0, Math.min(1, Number(value) || 0));
       if (this.music) this.music.volume = 0.72 * this.masterVolume;
@@ -1171,7 +1181,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
       const menuMusic = document.getElementById('roomMusic');
       if (menuMusic) menuMusic.volume = 0.6 * this.masterVolume;
     },
-    muted: true,
+    muted: false,
     wakaFlip: false,
     music: null,
     musicStage: -1,
@@ -1183,7 +1193,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
     musicTracks: { 0: '', 1: '', 2: '', 3: '', 4: '' },
     memeMusicTracks: { 0: '', 1: '', 2: '', 3: '', 4: '' },
     memeRoundClearAudio: '',
-    quiet: true,
+    quiet: false,
     playClip(name, volume = 0.86) {
       const source = this.audioAsset(name);
       if (!source || this.muted || this.quiet) return null;
@@ -6695,7 +6705,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
     const game = new PacManVsGame();
     // v53: blend Pac-Man's drawn position between the last two logic steps (skips tunnel wraps)
     window.VS_LERP = (e, k) => { const p = e['_p' + k.slice(1)], v = e[k]; if (p === undefined || Math.abs(v - p) > 2) return v; return p + (v - p) * (window.VS_RENDER_ALPHA ?? 1); };
-    // Audio assets and sound loading are disabled for this version.
+    setupSoundFolder(game);
     setupRoomCode(game);
     window.VS_GAME = game;
     let last = performance.now(), acc = 0;
@@ -6964,12 +6974,12 @@ const FRUITS=['CHERRY','STRAWBERRY','ORANGE','APPLE'],GK='RCMG',TEAL='#7ff';
 const color=i=>COL[i]||`hsl(${i*137%360} 90% 60%)`;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,eo=p=>1-Math.pow(1-clamp(p),3);
 const hash=(x,y,k)=>{const v=Math.sin(x*127.1+y*311.7+k*74.7)*43758.5453;return v-Math.floor(v);};
-const SND=window.TA_SND||(window.TA_SND={music:new Audio(),wave:new Audio()});SND.music.loop=true;
+const SND=window.TA_SND||(window.TA_SND={music:new Audio('TimeAttack/03__Pac_Rainbow.mp3'),wave:new Audio('TimeAttack/New_Maze_Wave.mp3')});SND.music.loop=true;
 // Time Attack effects come only from the TimeAttack folder, never from VS's sounds.
 const TA_NAME={waka:'EatPellet.mp3',eatGhost:'Ghost_Chomp.mp3',scared:'Scared_Ghosts.mp3',jump:'Jump.mp3',intro:'Intro.mp3',count:'Count.mp3',clear:'ClearMaze.mp3',timeUp:'RoundTimeOver.mp3',extra:'Extra_Life.mp3',awaken:'GhostAwaken.mp3',ambience:'Ghost_Ambience.mp3',cutscene:'CutsceneIntermission.mp3'};
 const taSfx={
   muted:false,amb:null,ctx:null,
-  url(n){return null;},
+  url(n){return window.TA_SFX_ASSETS?.[n]||(TA_NAME[n]?'TimeAttack/'+TA_NAME[n]:null);},
   clip(n,vol=.8){const u=this.url(n);if(!u||this.muted)return null;const a=new Audio(u);a.volume=vol;a.play().catch(()=>{});return a;},
   ensure(){},duckPacmanAmbience(){},
   syncPacmanAmbience(on){
@@ -7887,8 +7897,8 @@ let mode='vs';
 pick.onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;pick.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));};
 window.addEventListener('click',e=>{
   if(window.VS_MODE!=='ta')return;
-  const b=e.target.closest?.('#btnStartMatch, #btnStartOnlineMatch');
-  if(!b)return;
+  const b=e.target.closest?.('#btnStartOnlineMatch, [data-screen=solo] button');
+  if(!b||b.closest('#stageCard')||b.classList.contains('back'))return;
   e.preventDefault();e.stopImmediatePropagation();
   window.TA.start(window.VS_GAME);
 },true);
@@ -7901,10 +7911,11 @@ window.addEventListener('click',e=>{
 #soundDialog .sound-logo{width:214px;max-width:100%;image-rendering:pixelated}
 #soundDialog .now{color:#FFF000}
 </style>
-<audio id="soundSong" loop preload="auto"></audio>
+<audio id="soundSong" loop preload="auto" src="Audio/soundSong.mp3"></audio>
 <script>
 (()=>{
 const d=document.getElementById('soundDialog'),song=document.getElementById('soundSong'),room=document.getElementById('roomMusic'),mute=document.getElementById('btnMute');
+document.getElementById('soundLogo').src=document.querySelector('.logo img').src;
 const update=()=>{
   if(!d.hidden&&!document.hidden&&!/OFF/i.test(mute.textContent)){room.pause();if(song.paused)song.play().catch(()=>{});}
   else song.pause();
