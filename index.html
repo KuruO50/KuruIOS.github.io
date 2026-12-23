@@ -4418,6 +4418,12 @@ window.GAMES = [
         }));
       }
 
+      // Empty the player frame. Removing srcdoc matters: it overrides src and would keep a video playing.
+      function clearFrame() {
+        frame.removeAttribute('srcdoc');
+        frame.src = 'about:blank';
+      }
+
       function openSecret(id) {
         const s = SECRETS[id];
         if (!s) return;
