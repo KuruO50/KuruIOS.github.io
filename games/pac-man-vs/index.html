@@ -1151,20 +1151,20 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
   // =========================================================================
   // Uploaded original game sounds, embedded so this remains a single-file game.
   const GAME_AUDIO_ASSETS = ({
-    item_appear1: '',
-    continue: '',
-    intro: '',
-    pacmanDies: '',
-    eatFruit: '',
-    ghostAmbience: '',
-    ghostIdleEyes: '',
-    ghostEat: '',
-    ghostScaredIdle: '',
-    eatPellet: '',
-    jump: '',
-    pacmanDiesEnd: '',
-    confirm: '',
-    pick: '',
+    item_appear1: 'VsMode/item_appear1.wav',
+    continue: 'VsMode/Continue.wav',
+    intro: 'VsMode/intro.mp3',
+    pacmanDies: 'VsMode/pacmanDies.wav',
+    eatFruit: 'VsMode/eatFruit.wav',
+    ghostAmbience: 'TimeAttack/Ghost Ambience.wav',
+    ghostIdleEyes: 'VsMode/ghostIdleEyes.wav',
+    ghostEat: 'VsMode/ghostEat.wav',
+    ghostScaredIdle: 'VsMode/ghostScaredIdle.wav',
+    eatPellet: 'VsMode/eatPellet.wav',
+    jump: 'TimeAttack/Jump.wav',
+    pacmanDiesEnd: 'VsMode/pacmanDiesEnd.wav',
+    confirm: 'VsMode/confirm.wav',
+    pick: 'VsMode/pick.wav',
   });
   // Optional, filename-matched local replacements from VsMode/MemeSounds.
   const GAME_MEME_AUDIO_ASSETS = Object.create(null);
@@ -1190,7 +1190,13 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
     introAudio: null,
     roundClearInstance: null,
     pacmanEatUntil: 0,
-    musicTracks: { 0: '', 1: '', 2: '', 3: '', 4: '' },
+    musicTracks: {
+      0: 'VsMode/maze1.mp3',
+      1: 'VsMode/maze2.mp3',
+      2: 'VsMode/maze3.mp3',
+      3: 'VsMode/maze4.mp3',
+      4: 'VsMode/maze5.mp3'
+    },
     memeMusicTracks: { 0: '', 1: '', 2: '', 3: '', 4: '' },
     memeRoundClearAudio: '',
     quiet: false,
@@ -1334,7 +1340,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
     playConfirm() { return this.playClip('confirm', 0.82); },
     playPick() { return this.playClip('pick', 0.8); },
     playDeathEnd() { return this.playClip('pacmanDiesEnd', 0.9); },
-    roundClearAudio: '',
+    roundClearAudio: 'VsMode/roundClear.mp3',
     stopMusic() {
       if (this.music) {
         this.music.pause();
@@ -6790,7 +6796,7 @@ body.reduced-fx #fxBanner.pop{animation-duration:1.2s}
 })();
 </script>
 <div id="boot"><video id="bootVid" playsinline preload="auto"></video><button id="bootBtn">Press start</button></div>
-<audio id="roomMusic" loop preload="auto"></audio>
+<audio id="roomMusic" loop preload="auto" src="VsMode/Main Menu.mp3"></audio>
 <script>
 (()=>{
 const $=i=>document.getElementById(i),boot=$('boot'),vid=$('bootVid'),btn=$('bootBtn'),music=$('roomMusic'),modal=$('setupModal');
@@ -6974,9 +6980,12 @@ const FRUITS=['CHERRY','STRAWBERRY','ORANGE','APPLE'],GK='RCMG',TEAL='#7ff';
 const color=i=>COL[i]||`hsl(${i*137%360} 90% 60%)`;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,eo=p=>1-Math.pow(1-clamp(p),3);
 const hash=(x,y,k)=>{const v=Math.sin(x*127.1+y*311.7+k*74.7)*43758.5453;return v-Math.floor(v);};
-const SND=window.TA_SND||(window.TA_SND={music:new Audio('TimeAttack/03__Pac_Rainbow.mp3'),wave:new Audio('TimeAttack/New_Maze_Wave.mp3')});SND.music.loop=true;
+const SND=window.TA_SND||(window.TA_SND={music:new Audio(),wave:new Audio()});
+if(!SND.music.src)SND.music.src='TimeAttack/03. Pac Rainbow.mp3';
+if(!SND.wave.src)SND.wave.src='TimeAttack/New Maze Wave.wav';
+SND.music.loop=true;
 // Time Attack effects come only from the TimeAttack folder, never from VS's sounds.
-const TA_NAME={waka:'EatPellet.mp3',eatGhost:'Ghost_Chomp.mp3',scared:'Scared_Ghosts.mp3',jump:'Jump.mp3',intro:'Intro.mp3',count:'Count.mp3',clear:'ClearMaze.mp3',timeUp:'RoundTimeOver.mp3',extra:'Extra_Life.mp3',awaken:'GhostAwaken.mp3',ambience:'Ghost_Ambience.mp3',cutscene:'CutsceneIntermission.mp3'};
+const TA_NAME={waka:'EatPellet.wav',eatGhost:'Ghost Chomp.wav',scared:'Scared Ghosts.wav',jump:'Jump.wav',intro:'Intro.wav',count:'Count.wav',clear:'ClearMaze.wav',timeUp:'RoundTimeOver.wav',extra:'Extra Life.wav',awaken:'GhostAwaken.wav',ambience:'Ghost Ambience.wav',cutscene:'CutsceneIntermission.wav'};
 const taSfx={
   muted:false,amb:null,ctx:null,
   url(n){return window.TA_SFX_ASSETS?.[n]||(TA_NAME[n]?'TimeAttack/'+TA_NAME[n]:null);},
@@ -7911,7 +7920,7 @@ window.addEventListener('click',e=>{
 #soundDialog .sound-logo{width:214px;max-width:100%;image-rendering:pixelated}
 #soundDialog .now{color:#FFF000}
 </style>
-<audio id="soundSong" loop preload="auto" src="Audio/soundSong.mp3"></audio>
+<audio id="soundSong" loop preload="auto" src="VsMode/2. Introduction.mp3"></audio>
 <script>
 (()=>{
 const d=document.getElementById('soundDialog'),song=document.getElementById('soundSong'),room=document.getElementById('roomMusic'),mute=document.getElementById('btnMute');
