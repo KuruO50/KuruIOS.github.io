@@ -275,6 +275,16 @@
     }
 
     /* Desktop Icon Grid (Left Column, Win95 style) */
+    .desk-clock { position: fixed; top: 16px; right: 16px; font: bold 13px "Courier New", monospace; letter-spacing: 1px; color: var(--fg); background: var(--surface); border: 2px solid var(--border); padding: 4px 10px; z-index: 4; }
+    .sticky-note { position: fixed; right: 28px; top: 62px; width: 190px; height: 170px; background: var(--surface); border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--border); z-index: 4; display: flex; flex-direction: column; }
+    .sticky-head { font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 4px 6px; border-bottom: 2px solid var(--border); color: var(--fg); display: flex; justify-content: space-between; align-items: center; }
+    .sticky-note textarea { flex: 1; border: 0; background: transparent; color: var(--fg); font-family: inherit; font-size: 12px; padding: 6px; resize: none; outline: none; }
+    .doodle-pad { position: fixed; right: 28px; bottom: 60px; width: 190px; background: var(--surface); border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--border); z-index: 4; }
+    .doodle-pad canvas { display: block; width: 100%; height: auto; background: #fff; cursor: crosshair; touch-action: none; }
+    #doodle-clear { font: inherit; font-size: 10px; background: none; border: 1px solid var(--border); color: var(--fg); cursor: pointer; padding: 0 4px; }
+    #bin-toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: var(--invert-bg); color: var(--invert-fg); padding: 6px 12px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9; }
+    #bin-toast.show { opacity: 1; }
+
     .desktop-icons {
       position: fixed;
       top: 16px;
@@ -1331,6 +1341,20 @@
     .arc-view.on { display: flex; }
 
     .kd-desk { flex: 1; position: relative; margin: 6px 14px 0; padding: 18px; background-color: #080808; background-image: radial-gradient(#222 1px, transparent 1px); background-size: 16px 16px; border: 2px solid #1e1e1e; min-height: 340px; }
+    .kd-desk { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 18px; }
+    .kd-desk .desk-clock { position: static; background: #000; color: #fff; border: 2px solid #fff; }
+    .kd-desk .sticky-note, .kd-desk .doodle-pad { position: static; background: #f2f2f2; color: #000; border: 2px solid #fff; box-shadow: 4px 4px 0 #444; }
+    .kd-desk .sticky-head { background: #000; color: #fff; border-bottom: 0; }
+    .kd-desk #doodle-clear { color: #fff; border-color: #fff; }
+    .kd-desk .sticky-note textarea { color: #000; }
+    .kd-desk .doodle-pad canvas { border: 0; }
+    .kd-widget { width: 190px; background: #f2f2f2; color: #000; border: 2px solid #fff; box-shadow: 4px 4px 0 #444; display: flex; flex-direction: column; }
+    .kd-wlabel { background: #000; color: #fff; font: bold 10px "Courier New", monospace; letter-spacing: 2px; padding: 4px 6px; }
+    .kd-die { font: bold 48px "Courier New", monospace; text-align: center; padding: 6px 0; }
+    .kd-fortune { font: 12px "Courier New", monospace; padding: 8px 10px; min-height: 60px; }
+    .kd-wbtn { margin: 8px; align-self: flex-start; background: #000; color: #fff; border: 0; font: bold 11px Arial, sans-serif; letter-spacing: 1px; padding: 4px 10px; cursor: pointer; }
+    .kd-wbtn:hover { background: #fff; color: #000; outline: 1px solid #000; }
+    #bin-toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: var(--invert-bg, #000); color: var(--invert-fg, #fff); padding: 6px 12px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9; }
     .kd-icon { width: 96px; background: none; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font: bold 12px Arial, sans-serif; letter-spacing: 1px; }
     .kd-glyph { width: 64px; height: 64px; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; font: bold 36px "Courier New", monospace; box-shadow: 3px 3px 0 #444; }
     .kd-icon:hover .kd-glyph { background: #000; color: #fff; outline: 2px solid #fff; }
@@ -1395,6 +1419,57 @@
 
     /* Taskbar and Start menu are gone; only the clock stays */
     .taskbar, #start-menu, #os-desktop { display: none !important; }
+    /* DESKTOP apps: windows that open and close */
+    .kd-dock { display: flex; flex-wrap: wrap; gap: 18px; }
+    .app-win { inset: auto; width: 300px; }
+    .app-win.big { width: 420px; }
+    .app-win.small { width: 220px; }
+    .app-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow: auto; }
+    .app-body.center { align-items: center; justify-content: center; text-align: center; }
+    .app-win .sticky-note { position: static; width: 100%; height: 220px; background: #fff; color: #000; border: 2px solid #000; box-shadow: none; }
+    .app-win .sticky-note textarea { color: #000; background: #fff; }
+    .app-win.clock-win .desk-clock { position: static; background: none; border: 0; color: #000; font-size: 32px; padding: 10px 0; }
+    .dd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .dd-sw { width: 22px; height: 22px; border: 2px solid #000; cursor: pointer; padding: 0; }
+    .dd-sw.on { outline: 2px solid #000; outline-offset: 2px; }
+    .dd-sw:hover { transform: scale(1.1); }
+    .dd-tools select { font: 11px Arial, sans-serif; border: 2px solid #000; background: #fff; padding: 2px; }
+    .dd-btn { background: #000; color: #fff; border: 0; font: bold 11px Arial, sans-serif; letter-spacing: 1px; padding: 5px 9px; cursor: pointer; }
+    .dd-btn:hover, .dd-btn.on { background: #fff; color: #000; outline: 1px solid #000; }
+    .app-win #doodle-canvas { display: block; width: 100%; height: auto; background: #fff; border: 2px solid #000; cursor: crosshair; touch-action: none; }
+    .dd-post { display: flex; gap: 6px; }
+    .dd-post input { flex: 1; min-width: 0; border: 2px solid #000; padding: 6px; font: 12px "Courier New", monospace; }
+    .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+    .art-item { margin: 0; border: 2px solid #000; background: #fff; }
+    .art-item img { display: block; width: 100%; image-rendering: pixelated; }
+    .art-item figcaption { font: bold 11px Arial, sans-serif; background: #000; color: #fff; padding: 4px 6px; }
+
+    /* Dice */
+    .dice-row { display: flex; gap: 16px; justify-content: center; padding: 6px 0; }
+    .die { width: 58px; height: 58px; background: #fff; border: 3px solid #000; box-shadow: 4px 4px 0 #000; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 6px; gap: 2px; }
+    .die i { display: block; border-radius: 50%; }
+    .die i.p { background: #000; }
+    .die.rolling { animation: tumble .14s steps(2) infinite; }
+    .die.land { animation: land .35s ease-out; }
+    @keyframes tumble { 0% { transform: rotate(-12deg) translateY(-3px); } 50% { transform: rotate(12deg) translateY(3px); } 100% { transform: rotate(-12deg) translateY(-3px); } }
+    @keyframes land { 0% { transform: scale(1.3) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+    .dice-total { font: bold 14px "Courier New", monospace; min-height: 20px; letter-spacing: 1px; }
+    .dice-hist { font: 11px "Courier New", monospace; color: #555; min-height: 14px; }
+
+    /* Fortune cookie */
+    .cookie { width: 120px; height: 84px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; background: #f4d9a0; border: 3px solid #000; box-shadow: 4px 4px 0 #000; cursor: pointer; font: bold 13px "Courier New", monospace; letter-spacing: 2px; color: #000; padding: 0; transition: transform .2s; }
+    .cookie:hover { transform: rotate(-3deg) scale(1.04); }
+    .cookie.cracked { animation: crack .45s steps(3) forwards; }
+    @keyframes crack { 0% { transform: rotate(0); } 33% { transform: rotate(-8deg) scale(1.08); } 66% { transform: rotate(8deg) scale(.96); } 100% { transform: scale(.7); opacity: .4; } }
+    .lucky { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 30px; }
+    .lucky span { border: 2px solid #000; background: #fff; font: bold 12px "Courier New", monospace; padding: 3px 7px; animation: pop .3s ease-out both; }
+    .lucky span:nth-child(2) { animation-delay: .05s; }
+    .lucky span:nth-child(3) { animation-delay: .1s; }
+    .lucky span:nth-child(4) { animation-delay: .15s; }
+    .lucky span:nth-child(5) { animation-delay: .2s; }
+    .lucky span:nth-child(6) { animation-delay: .25s; }
+    @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
     /* Restore the original animated Wiggle Paint treatment across the UI,
        and apply it to the 3D cartridge viewport as well. */
     .arc-card, .arc-ctitle, .arc-cdesc, .arc-name, .arc-top,
@@ -1556,6 +1631,7 @@
 
     <!-- Draggable Physical Cassette Tapes spawned on Desktop -->
     <div id="desktop-tapes-layer"></div>
+
 
       <!-- About -->
       <div class="window open" id="win-about" style="top: 24px; left: 24px; width: 320px; min-height: 190px; z-index: 10;">
@@ -3351,10 +3427,18 @@
     /* =========================
        SLOW-BURN PROGRESSION & DRIFT
        ========================= */
+    // Discoveries are saved, so the desktop keeps its state after a reload
     const kuruState = {
       phase: 0,
       flags: new Set()
     };
+    try {
+      const saved = JSON.parse(localStorage.getItem('kuru-ios-state') || 'null');
+      if (saved) { kuruState.flags = new Set(saved.flags || []); kuruState.phase = saved.phase | 0; }
+    } catch (_) {}
+    function saveKuruState() {
+      try { localStorage.setItem('kuru-ios-state', JSON.stringify({ phase: kuruState.phase, flags: [...kuruState.flags] })); } catch (_) {}
+    }
 
     function markDiscovery(flag) {
       if (kuruState.flags.has(flag)) return;
@@ -3364,6 +3448,7 @@
       if (count >= 5) kuruState.phase = 3;
       else if (count >= 3) kuruState.phase = 2;
       else if (count >= 1) kuruState.phase = 1;
+      saveKuruState();
       if (kuruState.phase > prevPhase) {
         applySystemDrift(kuruState.phase);
       }
@@ -3756,7 +3841,91 @@
     <!-- DESKTOP: one app installed -->
     <div id="view-desktop" class="arc-view">
       <div class="kd-desk">
-        <button type="button" class="kd-icon" id="kd-open"><span class="kd-glyph">K</span><span>KuruEdge</span></button>
+        <div class="kd-dock">
+          <button type="button" class="kd-icon" id="kd-open"><span class="kd-glyph">K</span><span>KuruEdge</span></button>
+          <button type="button" class="kd-icon" data-open="win-sticky"><span class="kd-glyph">S</span><span>Sticky</span></button>
+          <button type="button" class="kd-icon" data-open="win-doodle"><span class="kd-glyph">D</span><span>Doodle</span></button>
+          <button type="button" class="kd-icon" data-open="win-dice"><span class="kd-glyph">6</span><span>Dice</span></button>
+          <button type="button" class="kd-icon" data-open="win-fortune"><span class="kd-glyph">?</span><span>Fortune</span></button>
+          <button type="button" class="kd-icon" data-open="win-clock"><span class="kd-glyph">12</span><span>Clock</span></button>
+          <button type="button" class="kd-icon" data-open="win-bin"><span class="kd-glyph">🗑</span><span>Recycle Bin</span></button>
+        </div>
+
+        <div class="kd-window app-win" id="win-sticky" hidden style="left:260px;top:24px;">
+          <div class="kd-bar"><span>STICKY NOTE</span><button type="button" data-close="win-sticky">×</button></div>
+          <div class="app-body">
+            <div class="sticky-note" aria-label="Sticky note">
+              <textarea id="sticky-text" spellcheck="false" placeholder="type here..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="kd-window app-win big" id="win-doodle" hidden style="left:300px;top:40px;">
+          <div class="kd-bar"><span>DOODLE</span><button type="button" data-close="win-doodle">×</button></div>
+          <div class="app-body">
+            <div class="dd-tools">
+              <button type="button" class="dd-sw on" data-c="#000" style="background:#000" aria-label="black"></button>
+              <button type="button" class="dd-sw" data-c="#e53935" style="background:#e53935" aria-label="red"></button>
+              <button type="button" class="dd-sw" data-c="#1e88e5" style="background:#1e88e5" aria-label="blue"></button>
+              <button type="button" class="dd-sw" data-c="#43a047" style="background:#43a047" aria-label="green"></button>
+              <button type="button" class="dd-sw" data-c="#fdd835" style="background:#fdd835" aria-label="yellow"></button>
+              <button type="button" class="dd-sw" data-c="#8e24aa" style="background:#8e24aa" aria-label="purple"></button>
+              <select id="dd-size" aria-label="brush size">
+                <option value="2">thin</option>
+                <option value="6" selected>medium</option>
+                <option value="14">thick</option>
+              </select>
+              <button type="button" class="dd-btn" id="dd-eraser">ERASER</button>
+              <button type="button" class="dd-btn" id="dd-undo">UNDO</button>
+              <button type="button" class="dd-btn" id="dd-clear">CLEAR</button>
+            </div>
+            <canvas id="doodle-canvas" width="360" height="240"></canvas>
+            <div class="dd-post">
+              <input id="dd-title" type="text" maxlength="24" placeholder="title (optional)" aria-label="title">
+              <button type="button" class="dd-btn" id="dd-post">POST TO KUREDGE</button>
+            </div>
+            <p class="kd-note" id="dd-status"></p>
+          </div>
+        </div>
+
+        <div class="kd-window app-win small" id="win-dice" hidden style="left:620px;top:60px;">
+          <div class="kd-bar"><span>DICE</span><button type="button" data-close="win-dice">×</button></div>
+          <div class="app-body center">
+            <div class="dice-row">
+              <div class="die" id="die-a"></div>
+              <div class="die" id="die-b"></div>
+            </div>
+            <div class="dice-total" id="dice-total">roll two dice</div>
+            <div class="dice-hist" id="dice-hist"></div>
+            <button type="button" class="kd-wbtn" id="die-roll">ROLL</button>
+          </div>
+        </div>
+
+        <div class="kd-window app-win small" id="win-fortune" hidden style="left:620px;top:220px;">
+          <div class="kd-bar"><span>FORTUNE</span><button type="button" data-close="win-fortune">×</button></div>
+          <div class="app-body center">
+            <button type="button" class="cookie" id="cookie" aria-label="crack the cookie"><span>KURU</span></button>
+            <div class="kd-fortune" id="fortune-text">tap the cookie.</div>
+            <div class="lucky" id="lucky"></div>
+            <button type="button" class="kd-wbtn" id="fortune-btn">CRACK IT</button>
+          </div>
+        </div>
+
+        <div class="kd-window app-win small clock-win" id="win-clock" hidden style="left:240px;top:260px;">
+          <div class="kd-bar"><span>CLOCK</span><button type="button" data-close="win-clock">×</button></div>
+          <div class="app-body center">
+            <div class="desk-clock" id="desk-clock" aria-label="Clock"></div>
+          </div>
+        </div>
+
+        <div class="kd-window app-win small" id="win-bin" hidden style="left:560px;top:300px;">
+          <div class="kd-bar"><span>RECYCLE BIN</span><button type="button" data-close="win-bin">×</button></div>
+          <div class="app-body center">
+            <p class="kd-note">nothing to see here.</p>
+            <button type="button" class="kd-wbtn" id="bin-check">CHECK AGAIN</button>
+          </div>
+        </div>
+
         <div class="kd-window" id="kd-window" hidden>
           <div class="kd-bar"><span>KuruEdge</span><button type="button" id="kd-close">×</button></div>
           <div class="kd-page">
@@ -3827,10 +3996,6 @@ window.GAMES = [
       const stage = $('arc-stage'), canvas = $('arc-canvas'), nameEl = $('arc-name'), descEl = $('arc-desc');
       const arc = $('arc'), veil = $('arc-veil'), player = $('arc-player'), frame = $('arc-frame');
       const imp = $('arc-import'), impSlot = $('imp-slot'), impFill = $('imp-fill');
-      function clearFrame() {
-        frame.removeAttribute('src');
-        frame.removeAttribute('srcdoc');
-      }
       let idx = 0, busy = false, lastAct = Date.now();
       let renderer, scene, camera, carts = [], flyer = null, flyFrom = null, flyDone = false;
       const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
@@ -4355,12 +4520,21 @@ window.GAMES = [
         secret_clip: { title: 'Secret Clip',      kind: 'video', path: 'secrets/secret-clip.mov' },
         dod_audio:   { title: 'New Editor Software (DOD)', kind: 'video', path: 'secrets/new-editor-software-dod.mp4' },
         how_its_been: { title: "How It's Been Lately", kind: 'video', path: 'secrets/how-its-been-lately.mp4' },
-        snowy_holic: { title: 'SnowyHolic', kind: 'video', path: 'secrets/snowy-holic.mp4' }
+        snowy_holic: { title: 'SnowyHolic', kind: 'video', path: 'secrets/snowy-holic.mp4', gain: 3 }
       };
       // Search words that unlock a secret in KuruEdge
       const SECRET_TRIGGERS = [{ words: 'tinky winky', id: 'tinky_void' }];
       const FOLDER_SVG = '<svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M2 6h12l3 3h17v21H2z" fill="#c9a227"/><path d="M2 12h32v17H2z" fill="#f2c94c"/></svg>';
-      const downloads = [];   // { id, status: 'downloading' | 'complete' }
+      // Finished downloads are saved, so they're still in MEDIA after a reload
+      const downloads = (() => {
+        try {
+          return JSON.parse(localStorage.getItem('kuru-ios-downloads') || '[]')
+            .filter(id => SECRETS[id]).map(id => ({ id, status: 'complete' }));
+        } catch (_) { return []; }
+      })();
+      function saveDownloads() {
+        try { localStorage.setItem('kuru-ios-downloads', JSON.stringify(downloads.filter(d => d.status === 'complete').map(d => d.id))); } catch (_) {}
+      }
       let secretOpen = false;
 
       function startDownload(id) {
@@ -4370,6 +4544,7 @@ window.GAMES = [
         setTimeout(() => {
           const d = downloads.find(x => x.id === id);
           if (d) d.status = 'complete';
+          saveDownloads();
           if (activeTab !== 'media') document.querySelector('.arc-tab[data-tab="media"]').classList.add('new');
           renderMedia();
         }, 1800);
@@ -4437,8 +4612,21 @@ window.GAMES = [
           frame.removeAttribute('srcdoc');
           frame.src = s.path;
         } else {
+          const boost = s.gain ? `<script>
+            const v = document.querySelector('video');
+            v.addEventListener('play', () => {
+              if (window._boosted) return;
+              window._boosted = true;
+              const ac = new (window.AudioContext || window.webkitAudioContext)();
+              const g = ac.createGain();
+              g.gain.value = ${s.gain};
+              ac.createMediaElementSource(v).connect(g);
+              g.connect(ac.destination);
+              ac.resume();
+            });
+          <\/script>` : '';
           const media = s.kind === 'video'
-            ? `<video src="${s.path}" controls autoplay playsinline style="max-width:100%;max-height:100%"></video>`
+            ? `<video src="${s.path}" controls autoplay playsinline style="max-width:100%;max-height:100%"></video>${boost}`
             : `<div style="font:bold 18px monospace;color:#fff;letter-spacing:3px;text-align:center"><div style="margin-bottom:18px">${s.title.toUpperCase()}</div><audio src="${s.path}" controls autoplay></audio></div>`;
           frame.srcdoc = `<!doctype html><html><body style="margin:0;height:100vh;background:#000;display:flex;align-items:center;justify-content:center">${media}</body></html>`;
         }
@@ -4494,6 +4682,17 @@ window.GAMES = [
       }
 
       const kdResults = $('kd-results');
+      function artCount() {
+        try { return JSON.parse(localStorage.getItem('kuru-ios-art') || '[]').length; } catch (_) { return 0; }
+      }
+      function artGalleryHTML() {
+        let art = [];
+        try { art = JSON.parse(localStorage.getItem('kuru-ios-art') || '[]'); } catch (_) {}
+        if (!art.length) return '<div class="kd-empty">ArtSection is empty. Draw something in DOODLE and post it.</div>';
+        return '<div class="art-grid">' + art.map(a =>
+          `<figure class="art-item"><img src="${a.src}" alt="${kdEsc(a.title)}"><figcaption>${kdEsc(a.title)}</figcaption></figure>`
+        ).join('') + '</div>';
+      }
       kdForm.addEventListener('submit', e => {
         e.preventDefault();
         const q = kdQ.value.trim();
@@ -4502,6 +4701,7 @@ window.GAMES = [
         kdWin.classList.add('results');
 
         const hits = KD_INDEX.filter(entry => kdMatches(entry, norm));
+        const artQuery = /\bart ?section\b/.test(norm);
         const secretNotes = [];
         hits.forEach(entry => {
           if (entry.secret) {
@@ -4511,7 +4711,10 @@ window.GAMES = [
         });
 
         let html = '';
-        if (hits.length) {
+        if (artQuery) {
+          html = artGalleryHTML();
+          kdNote.textContent = 'ArtSection: ' + artCount() + ' posted';
+        } else if (hits.length) {
           html = hits.map((entry, i) =>
             `<button type="button" class="kd-res" data-i="${KD_INDEX.indexOf(entry)}">` +
             `<div class="kd-res-url">${kdEsc(entry.url)}</div>` +
@@ -4545,6 +4748,243 @@ window.GAMES = [
         requestAnimationFrame(animate);
       };
     })();
+  </script>
+  <div id="bin-toast" role="status" aria-live="polite"></div>
+  <script>
+    // Desktop widgets: sticky note, clock, doodle pad, recycle bin
+    const stickyText = document.getElementById('sticky-text');
+    try { stickyText.value = localStorage.getItem('kuru-ios-sticky') || ''; } catch (_) {}
+    stickyText.addEventListener('input', () => {
+      try { localStorage.setItem('kuru-ios-sticky', stickyText.value); } catch (_) {}
+    });
+
+    const deskClock = document.getElementById('desk-clock');
+    function tickClock() { deskClock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+    tickClock(); setInterval(tickClock, 15000);
+
+    // Doodle app: colours, eraser, sizes, undo, autosave, and posting to ArtSection
+    const dc = document.getElementById('doodle-canvas'), dx = dc.getContext('2d');
+    const ddTool = { color: '#000', size: 6, eraser: false };
+    const ddUndo = [];
+    function ddPaper() { dx.fillStyle = '#fff'; dx.fillRect(0, 0, dc.width, dc.height); }
+    ddPaper();
+    const doodleImg = new Image();
+    doodleImg.onload = () => dx.drawImage(doodleImg, 0, 0);
+    try { const saved = localStorage.getItem('kuru-ios-doodle'); if (saved) doodleImg.src = saved; } catch (_) {}
+    function ddSnap() { ddUndo.push(dx.getImageData(0, 0, dc.width, dc.height)); if (ddUndo.length > 25) ddUndo.shift(); }
+    function ddSave() { try { localStorage.setItem('kuru-ios-doodle', dc.toDataURL('image/png')); } catch (_) {} }
+    function ddStroke(a, b) {
+      dx.lineWidth = ddTool.size * (ddTool.eraser ? 2 : 1);
+      dx.strokeStyle = ddTool.eraser ? '#fff' : ddTool.color;
+      dx.lineCap = 'round'; dx.lineJoin = 'round';
+      dx.beginPath(); dx.moveTo(a[0], a[1]); dx.lineTo(b[0], b[1]); dx.stroke();
+    }
+    function ddPos(e) {
+      const r = dc.getBoundingClientRect();
+      return [(e.clientX - r.left) * dc.width / r.width, (e.clientY - r.top) * dc.height / r.height];
+    }
+    let ddDrawing = null;
+    dc.addEventListener('pointerdown', e => {
+      ddSnap();
+      ddDrawing = ddPos(e);
+      dc.setPointerCapture(e.pointerId);
+      ddStroke(ddDrawing, ddDrawing);
+    });
+    dc.addEventListener('pointermove', e => {
+      if (!ddDrawing) return;
+      const p = ddPos(e);
+      ddStroke(ddDrawing, p);
+      ddDrawing = p;
+    });
+    const ddEnd = () => { if (!ddDrawing) return; ddDrawing = null; ddSave(); };
+    dc.addEventListener('pointerup', ddEnd);
+    dc.addEventListener('pointercancel', ddEnd);
+
+    document.querySelectorAll('.dd-sw').forEach(b => b.addEventListener('click', () => {
+      ddTool.color = b.dataset.c; ddTool.eraser = false;
+      document.querySelectorAll('.dd-sw').forEach(x => x.classList.toggle('on', x === b));
+      document.getElementById('dd-eraser').classList.remove('on');
+    }));
+    document.getElementById('dd-eraser').addEventListener('click', e => {
+      ddTool.eraser = !ddTool.eraser;
+      e.currentTarget.classList.toggle('on', ddTool.eraser);
+    });
+    document.getElementById('dd-size').addEventListener('change', e => { ddTool.size = +e.target.value; });
+    document.getElementById('dd-undo').addEventListener('click', () => {
+      const prev = ddUndo.pop();
+      if (prev) { dx.putImageData(prev, 0, 0); ddSave(); }
+    });
+    document.getElementById('dd-clear').addEventListener('click', () => {
+      ddSnap(); ddPaper();
+      try { localStorage.removeItem('kuru-ios-doodle'); } catch (_) {}
+    });
+
+    // Posting puts the drawing in ArtSection (saved in this browser)
+    const ART_KEY = 'kuru-ios-art';
+    document.getElementById('dd-post').addEventListener('click', () => {
+      const status = document.getElementById('dd-status');
+      const titleEl = document.getElementById('dd-title');
+      const title = (titleEl.value.trim() || 'untitled').slice(0, 24);
+      let art = [];
+      try { art = JSON.parse(localStorage.getItem(ART_KEY) || '[]'); } catch (_) {}
+      art.unshift({ id: Date.now(), title, time: Date.now(), src: dc.toDataURL('image/png') });
+      art = art.slice(0, 60);
+      try {
+        localStorage.setItem(ART_KEY, JSON.stringify(art));
+        status.textContent = 'posted to ArtSection. search "ArtSection" on KuruEdge.';
+        titleEl.value = '';
+      } catch (_) {
+        status.textContent = 'not enough room to post. remove some art first.';
+      }
+    });
+
+    const BIN_LINES = [
+      "Recycle Bin is empty. (it's not.)",
+      'still empty. stop checking.',
+      'there is a tape in there. it has been there since you got here.',
+      'the bin is judging you.',
+      'okay, the bin has nothing left to say.'
+    ];
+    let binCount = 0;
+    let binTimer = null;
+    function showBinToast() {
+      const t = document.getElementById('bin-toast');
+      t.textContent = BIN_LINES[Math.min(binCount, BIN_LINES.length - 1)];
+      binCount++;
+      t.classList.add('show');
+      clearTimeout(binTimer);
+      binTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+
+    // Dice: two dice tumble, land, and call out doubles
+    const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    function drawDie(el, v) {
+      el.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const pip = document.createElement('i');
+        if (PIPS[v].includes(i)) pip.className = 'p';
+        el.appendChild(pip);
+      }
+    }
+    const dieA = document.getElementById('die-a'), dieB = document.getElementById('die-b');
+    drawDie(dieA, 4); drawDie(dieB, 2);
+    const diceHist = [];
+    document.getElementById('die-roll').addEventListener('click', () => {
+      const btn = document.getElementById('die-roll');
+      const total = document.getElementById('dice-total');
+      btn.disabled = true;
+      dieA.classList.add('rolling'); dieB.classList.add('rolling');
+      total.textContent = 'rolling...';
+      let ticks = 0;
+      const spin = setInterval(() => {
+        drawDie(dieA, 1 + Math.floor(Math.random() * 6));
+        drawDie(dieB, 1 + Math.floor(Math.random() * 6));
+        if (++ticks >= 12) {
+          clearInterval(spin);
+          const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
+          drawDie(dieA, a); drawDie(dieB, b);
+          dieA.classList.remove('rolling'); dieB.classList.remove('rolling');
+          dieA.classList.add('land'); dieB.classList.add('land');
+          setTimeout(() => { dieA.classList.remove('land'); dieB.classList.remove('land'); }, 350);
+          total.textContent = a + b + (a === b ? '  — DOUBLES!' : '');
+          if (a === 6 && b === 6) total.textContent = '12 — DOUBLE SIX. the box noticed.';
+          diceHist.unshift(a + ' + ' + b);
+          document.getElementById('dice-hist').textContent = 'last: ' + diceHist.slice(0, 5).join(' · ');
+          btn.disabled = false;
+        }
+      }, 70);
+    });
+
+    // Fortune: crack the cookie, then the fortune types itself out with lucky numbers
+    const FORTUNES = [
+      'the tape knows where you left it.',
+      'check the hidden folder twice.',
+      'the disc is lighter than it looks.',
+      'nothing is lost. only filed.',
+      'somebody searched your name on kuru.net.',
+      'a drawing you post will outlive the day you made it.',
+      'the cartridge remembers every door you opened.',
+      'someone is looking for the word you never typed.',
+      'the bin is not empty. it never was.',
+      'stop refreshing. it is still there.',
+      'the loudest thing in the room is the quiet one.',
+      'you will find it sooner if you stop searching for it.'
+    ];
+    let fortuneBag = [];
+    let typeTimer = null;
+    function nextFortune() {
+      if (!fortuneBag.length) fortuneBag = FORTUNES.slice().sort(() => Math.random() - 0.5);
+      return fortuneBag.pop();
+    }
+    function typeOut(text) {
+      const el = document.getElementById('fortune-text');
+      clearInterval(typeTimer);
+      el.textContent = '';
+      let i = 0;
+      typeTimer = setInterval(() => {
+        el.textContent += text[i++];
+        if (i >= text.length) clearInterval(typeTimer);
+      }, 28);
+    }
+    function showLucky() {
+      const box = document.getElementById('lucky');
+      const nums = new Set();
+      while (nums.size < 6) nums.add(1 + Math.floor(Math.random() * 49));
+      box.innerHTML = [...nums].sort((a, b) => a - b).map(n => `<span>${n}</span>`).join('');
+    }
+    function crack() {
+      const cookie = document.getElementById('cookie');
+      if (cookie.classList.contains('cracked')) return;
+      cookie.classList.add('cracked');
+      setTimeout(() => {
+        cookie.classList.remove('cracked');
+        typeOut(nextFortune());
+        showLucky();
+      }, 450);
+    }
+    document.getElementById('cookie').addEventListener('click', crack);
+    document.getElementById('fortune-btn').addEventListener('click', crack);
+
+    window.showBinToast = showBinToast;
+    document.getElementById('bin-check').addEventListener('click', showBinToast);
+
+    let appZ = 5;
+    function openApp(id) {
+      const w = document.getElementById(id);
+      w.hidden = false;
+      w.style.zIndex = ++appZ;
+    }
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openApp(b.dataset.open)));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.close).hidden = true;
+    }));
+    document.querySelectorAll('.app-win').forEach(w => w.addEventListener('pointerdown', () => { w.style.zIndex = ++appZ; }));
+
+    // Drag any window by its title bar (the buttons still work)
+    document.querySelectorAll('.app-win, #kd-window').forEach(w => {
+      const bar = w.querySelector('.kd-bar');
+      bar.style.cursor = 'move';
+      bar.style.touchAction = 'none';
+      bar.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        const desk = w.parentElement;
+        const startX = e.clientX, startY = e.clientY;
+        const left0 = w.offsetLeft, top0 = w.offsetTop;
+        w.style.zIndex = ++appZ;
+        w.style.right = 'auto'; w.style.bottom = 'auto';
+        bar.setPointerCapture(e.pointerId);
+        const move = ev => {
+          const x = Math.max(0, Math.min(left0 + ev.clientX - startX, desk.clientWidth - w.offsetWidth));
+          const y = Math.max(0, Math.min(top0 + ev.clientY - startY, desk.clientHeight - w.offsetHeight));
+          w.style.left = x + 'px';
+          w.style.top = y + 'px';
+        };
+        const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+        bar.addEventListener('pointermove', move);
+        bar.addEventListener('pointerup', up);
+      });
+    });
   </script>
 </body>
 </html>
